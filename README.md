@@ -35,6 +35,25 @@ Or with the GitHub CLI:
 gh repo create my-project --template https://github.com/josipjelic/orchestrated-project-template --private --clone && cd my-project
 ```
 
+### 1b. Or: install into an existing project
+
+Already have a codebase? Run this from the project root:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/josipjelic/orchestrated-project-template/main/install.sh | bash
+```
+
+The installer is **non-destructive** — it only adds what's missing and never overwrites your files:
+
+- `.claude/` — agents, skills, hooks, rules, `settings.json`, doc templates (missing files only)
+- `.mcp.json`, `CLAUDE.md`, `PRD.md`, `TODO.md`, `START_HERE.md` — only if absent
+- `.tasks/TASK_TEMPLATE.md` and `.github/PULL_REQUEST_TEMPLATE.md` — only if absent
+- Marks hook scripts executable and appends Claude runtime artifacts to `.gitignore`
+
+If you already had a `CLAUDE.md` or `.mcp.json`, merge the template versions by hand (see `.claude/templates/CLAUDE.md`). Then open the project in Claude Code and run `/start`, mentioning it's an existing codebase — Claude reads the code and fills in `CLAUDE.md`, `PRD.md`, `TODO.md`, and `docs/` to match reality instead of interviewing you from scratch.
+
+Prefer not to pipe to bash? Clone the repo and copy the same paths manually, or review [`install.sh`](install.sh) first — it's ~50 lines.
+
 ### 2. Authenticate the GitHub CLI (optional)
 
 ```bash
