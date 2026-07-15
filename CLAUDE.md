@@ -28,7 +28,7 @@ Route work that falls within a specialist's domain to that agent — implementat
 | `documentation-writer` | Living docs | User guide updates, post-feature documentation |
 | `cicd-engineer` | CI/CD & GitHub Actions | Pipelines, deployments, branch protection, release automation |
 | `docker-expert` | Containerization | Dockerfiles, docker-compose, image optimization, container networking |
-| `copywriter-seo` | Copy & SEO | Landing page copy, marketing content, meta tags, keyword strategy, structured data specs, brand voice |
+| `copywriter-seo` | Copy, SEO & GEO | Landing page copy, marketing content, meta tags, keyword strategy, structured data specs, brand voice, AI answer-engine visibility (GEO, llms.txt) |
 
 ---
 
