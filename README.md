@@ -16,7 +16,7 @@ This repository is an opinionated project scaffold that gives Claude everything 
 - **Lifecycle hooks** that fire automatically — blocking destructive commands, auto-formatting on save, and warning when docs fall out of sync with implementation
 - **MCP servers** pre-configured for live library documentation and structured reasoning — shared across the whole team via a committed `.mcp.json`
 - **File-scoped rules** that inject TypeScript, migration, and test standards only when the relevant file type is being edited
-- **Slash commands** for every common workflow: `/orchestrate`, `/review`, `/release`, `/checkpoint`, `/status`
+- **Workflow skills** (invoked as slash commands) for every common workflow: `/orchestrate`, `/review`, `/release`, `/checkpoint`, `/status`, `/start`, `/sync-template`
 - **Living documentation** that agents keep up to date as the project evolves
 - **A product requirements document** that serves as the authoritative source of truth — protected from accidental edits
 - **A backlog** agents can reference when you ask "what should we work on next?"
@@ -53,7 +53,9 @@ Once onboarding is complete, `START_HERE.md` is deleted and the project is ready
 
 ---
 
-## Commands
+## Workflow Skills
+
+Each workflow ships as a skill in `.claude/skills/` and is invoked as a slash command. Claude can also invoke a skill autonomously when a task clearly matches its description.
 
 ### `/start`
 
@@ -87,7 +89,7 @@ Renders a live project health card: current branch, in-progress tasks, recent co
 
 ### `/sync-template`
 
-Pull the latest `.claude/` directory from the upstream template repository into your project. Useful when agents are improved, new commands are added, or documentation templates are updated.
+Pull the latest `.claude/` directory from the upstream template repository into your project. Useful when agents are improved, new skills are added, or documentation templates are updated.
 
 Shows a diff and asks for confirmation before changing anything. Local-only files are never deleted.
 
@@ -100,7 +102,7 @@ Shows a diff and asks for confirmation before changing anything. Local-only file
 ├── PRD.md                        # Product Requirements Document — agents read, never modify
 ├── TODO.md                       # Prioritized backlog — humans curate, agents consult
 ├── START_HERE.md                 # Onboarding protocol — deleted after setup
-├── .mcp.json                     # MCP server config (github, sequential-thinking, context7)
+├── .mcp.json                     # MCP server config (sequential-thinking, context7)
 ├── .gitignore
 │
 ├── .claude/
@@ -118,14 +120,14 @@ Shows a diff and asks for confirmation before changing anything. Local-only file
 │   │   ├── cicd-engineer.md      # GitHub Actions workflows & deployment pipelines
 │   │   ├── docker-expert.md      # Dockerfiles, Compose, image optimization
 │   │   └── copywriter-seo.md     # Conversion copy, brand voice, keyword strategy, technical SEO
-│   ├── commands/
-│   │   ├── orchestrate.md        # /orchestrate — multi-agent task execution
-│   │   ├── review.md             # /review — multi-agent code review
-│   │   ├── release.md            # /release — pre-release QA + docs + CI/CD pass
-│   │   ├── checkpoint.md         # /checkpoint — save, verify docs, commit WIP
-│   │   ├── status.md             # /status — live project health card
-│   │   ├── start.md              # /start — runs the onboarding protocol
-│   │   └── sync-template.md      # /sync-template — pulls latest .claude/ from upstream
+│   ├── skills/
+│   │   ├── orchestrate/SKILL.md  # /orchestrate — multi-agent task execution
+│   │   ├── review/SKILL.md       # /review — multi-agent code review
+│   │   ├── release/SKILL.md      # /release — pre-release QA + docs + CI/CD pass
+│   │   ├── checkpoint/SKILL.md   # /checkpoint — save, verify docs, commit WIP
+│   │   ├── status/SKILL.md       # /status — live project health card
+│   │   ├── start/SKILL.md        # /start — runs the onboarding protocol
+│   │   └── sync-template/SKILL.md # /sync-template — pulls latest .claude/ from upstream
 │   ├── hooks/                    # Lifecycle hook scripts (chmod +x, called by settings.json)
 │   │   ├── guard-destructive.sh  # PreToolUse: blocks rm -rf, force push, DROP TABLE, etc.
 │   │   ├── format-on-write.sh    # PostToolUse: auto-formats saved files (prettier, ruff, gofmt…)
@@ -169,6 +171,8 @@ Shows a diff and asks for confirmation before changing anything. Local-only file
 ## Agents
 
 Each agent is a specialist Claude sub-agent with a defined role, document ownership, working protocol, and scoped MCP access.
+
+Models are assigned by **alias** (`opus`, `sonnet`, `haiku`), so agents automatically track the current Claude model family — as of the Claude 5 generation, `opus` resolves to Claude Opus 4.8 and `sonnet` to Claude Sonnet 5. Swap any agent's alias for `fable` (Claude Fable 5, Anthropic's most capable model) if a project warrants the extra cost.
 
 | Agent | Model | Responsibility | Owns | MCP access |
 |-------|-------|----------------|------|------------|

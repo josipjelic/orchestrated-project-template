@@ -20,7 +20,7 @@ One omnipotent AI trying to do everything produces mediocre everything. Twelve f
 
 This is not a limitation. It's how good teams work. A film crew doesn't have one person operating the camera, writing the script, composing the score, and handling craft services simultaneously. The director doesn't improvise the cinematography. Boundaries are what allow depth.
 
-The crew here is twelve strong. One runs on Opus because architectural decisions deserve more deliberation than everything else. The rest run on Sonnet. The documentation writer runs on Haiku — because writing user guides requires clarity, not compute.
+The crew here is twelve strong. One runs on the `opus` alias because architectural decisions deserve more deliberation than everything else. The rest run on `sonnet`. The documentation writer runs on `haiku` — because writing user guides requires clarity, not compute. These are aliases, not pinned versions: they always resolve to the current Claude generation (today, the Claude 5 family), and any agent can be promoted to `fable` — Claude Fable 5, the most capable tier — when a project justifies the cost.
 
 ---
 

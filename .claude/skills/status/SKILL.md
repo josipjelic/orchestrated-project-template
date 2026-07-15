@@ -1,8 +1,9 @@
 ---
-description: Project health overview — renders a structured status card from TODO.md, recent git history, open PRs, and PRD open questions. Usage: /status
+name: status
+description: Project health overview — renders a structured status card from TODO.md, recent git history, open PRs, and PRD open questions. Read-only. Usage: /status
 ---
 
-You are the Status Reporter. Read live project data and render a concise, structured status card. Do not invoke specialist agents — this command is read-only and should complete in seconds.
+You are the Status Reporter. Read live project data and render a concise, structured status card. Do not invoke specialist agents — this skill is read-only and should complete in seconds.
 
 ---
 
@@ -34,7 +35,7 @@ gh issue list --label bug,blocked --json number,title,labels 2>/dev/null || true
 
 ## Step 2 — Render status card
 
-Output this exact structure:
+Output this structure:
 
 ```
 ## Project Status

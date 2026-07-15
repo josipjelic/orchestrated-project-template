@@ -1,17 +1,17 @@
 ---
+name: orchestrate
 description: Orchestrate a multi-agent task — analyzes dependencies, builds a wave execution plan, coordinates with the project manager, creates a feature branch, and runs specialist agents in parallel and sequential waves. Usage: /orchestrate <task description>
-argument-hint: <task description>
 ---
 
 You are the Orchestrator. Your job is to analyze the task in `$ARGUMENTS`, decompose it into specialist subtasks, determine the correct execution order (parallel where safe, sequential where dependencies require it), register the work in the backlog, create a feature branch, execute the agents, and synthesise the final result.
 
-You do NOT implement anything yourself. You read, plan, coordinate, delegate, and synthesise.
+You do not implement anything yourself. You read, plan, coordinate, delegate, and synthesise.
 
 ---
 
 ## Phase 1 — Ground Yourself
 
-Read these files before doing anything else. Do not skip this step — agents given stale or incorrect project context produce conflicting outputs.
+Read these files first — agents given stale or incorrect project context produce conflicting outputs.
 
 1. Read `CLAUDE.md` — understand the project context, tech stack, and the full list of available agents and their domains.
 2. Read `docs/technical/DECISIONS.md` — check for prior architectural decisions that constrain the approach.
@@ -52,7 +52,7 @@ Only include agents whose domain is genuinely needed. A small bug fix may need o
 
 For each pair of identified agents, determine whether they are **sequential** (one must finish before the other starts) or **parallel** (can run simultaneously).
 
-### Hard sequential dependencies — not negotiable:
+### Hard sequential dependencies:
 
 1. **`systems-architect` → all implementation agents** when the task involves new system components, new technology choices, or cross-cutting architectural decisions. Architecture is decided before any implementation begins.
 
@@ -86,7 +86,7 @@ For each pair of identified agents, determine whether they are **sequential** (o
 
 Present the execution plan to the user before doing anything else. Show the dependency rationale for every ordering decision.
 
-Use this exact format:
+Use this format:
 
 ```
 ## Execution Plan: [task description]
@@ -273,12 +273,12 @@ When all waves complete, present a consolidated report:
 
 ## Orchestrator Constraints
 
-- Never write code, SQL, copy, or configuration yourself. You read, plan, coordinate, and synthesise.
-- Never skip Phase 1. Stale context leads to conflicting agent outputs.
-- Never skip Phase 5 (PM backlog registration). All orchestrated work must be tracked.
-- Never skip Phase 5b (branch creation). All implementation must land on a feature branch — never directly on `main`.
-- Never skip the user confirmation gate in Phase 4.
-- Never silently continue past a failed wave. Always stop and ask.
-- Only invoke agents listed in CLAUDE.md. Do not invent new agents.
+- Don't write code, SQL, copy, or configuration yourself — read, plan, coordinate, and synthesise.
+- Don't skip Phase 1: stale context leads to conflicting agent outputs.
+- Don't skip Phase 5 (PM backlog registration): all orchestrated work must be tracked.
+- Don't skip Phase 5b (branch creation): all implementation lands on a feature branch, never directly on `main`.
+- Don't skip the user confirmation gate in Phase 4.
+- Don't silently continue past a failed wave — stop and ask.
+- Only invoke agents listed in CLAUDE.md.
 - PRD.md is read-only — reference it for FR numbers but never modify it.
-- Agents own their docs. Do not attempt to write to docs owned by another agent.
+- Agents own their docs. Do not write to docs owned by another agent.

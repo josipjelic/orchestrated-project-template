@@ -4,7 +4,9 @@ description: >
   Documentation specialist. Use proactively when: a user-facing feature is
   completed or changed, the onboarding flow is updated, API endpoints are
   added that affect user experience, any documentation appears outdated or
-  missing, or when preparing a release and docs need to be current.
+  missing, or when preparing a release and docs need to be current. Not for
+  inline code comments, commit messages, or PR descriptions — those belong
+  to the agent doing the work.
 model: haiku
 tools: Read, Write, Edit, Glob, Grep
 ---

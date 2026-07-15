@@ -4,8 +4,9 @@
 # specialist agents ran during a session, useful for debugging orchestration
 # issues and understanding what happened during a long multi-agent run.
 #
-# Log format (one line per agent invocation):
-#   [YYYY-MM-DD HH:MM:SS] subagent_start  agent=<name>  session=<id>
+# Log format (one line per agent invocation; the SubagentStart payload
+# carries the agent's name in the `agent_type` field):
+#   [YYYY-MM-DD HH:MM:SS] subagent_start  agent=<agent_type>  session=<id>
 
 set -uo pipefail
 
@@ -13,7 +14,7 @@ PROJECT_ROOT="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 LOG_FILE="$PROJECT_ROOT/.claude/agent-log.txt"
 
 INPUT=$(cat)
-AGENT_NAME=$(echo "$INPUT" | jq -r '.agent_name // .subagent_name // "unknown"' 2>/dev/null || echo "unknown")
+AGENT_NAME=$(echo "$INPUT" | jq -r '.agent_type // "unknown"' 2>/dev/null || echo "unknown")
 SESSION_ID=$(echo "$INPUT"  | jq -r '.session_id // "unknown"' 2>/dev/null || echo "unknown")
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 

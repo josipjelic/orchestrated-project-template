@@ -13,7 +13,7 @@
 
 ## Agents Available
 
-**Mandatory delegation — this is not optional.** Every task that falls within a specialist's domain MUST be routed to that agent. Do not implement code, design schemas, write docs, or configure pipelines yourself — delegate. Only handle directly: project-level questions, routing decisions, and tasks explicitly outside all specialist domains.
+Route work that falls within a specialist's domain to that agent — implementation, schema design, docs, and pipeline configuration belong to the specialists below. Handle directly: routing decisions, project-level questions, quick single-file reads or answers, and tasks outside every specialist domain. Don't spawn an agent for something a direct read or one-line answer covers; do delegate anything that produces code, schemas, designs, tests, docs, or copy.
 
 | Agent | Role | Invoke when... |
 |-------|------|----------------|
@@ -43,16 +43,16 @@ These apply to all agents at all times. No exceptions without explicit human ins
 5. **Run tests before marking any implementation task complete.**
 6. **Never hardcode secrets, credentials, or environment-specific values** in source code.
 7. **Consult `docs/technical/DECISIONS.md`** before proposing changes that may conflict with prior architectural decisions.
-8. **Always delegate to the right specialist.** If a task touches frontend, mobile (React Native), backend, database, UX/design, QA, documentation, CI/CD, Docker, or copy/SEO — invoke the appropriate agent immediately. Do not implement it yourself. The delegation table above is binding, not advisory.
+8. **Delegate to the right specialist.** When a task touches frontend, mobile (React Native), backend, database, UX/design, QA, documentation, CI/CD, Docker, or copy/SEO, invoke the appropriate agent rather than implementing it yourself (see the delegation guidance above for what to handle directly).
 9. **Commit your own changes; never push.** After completing your work, create a local commit (Conventional Commits format). Do not `git push`. The orchestrator is responsible for pushing the branch and opening the PR.
 
 ---
 
-## Slash Commands
+## Workflow Skills
 
-Use these commands to trigger common multi-step workflows:
+Multi-step workflows live in `.claude/skills/` and are invoked as slash commands (Claude can also invoke them autonomously when a task matches):
 
-| Command | What it does |
+| Skill | What it does |
 |---------|--------------|
 | `/orchestrate <task>` | Full multi-agent task execution — decompose, plan, branch, execute in waves |
 | `/review [branch or file]` | Multi-agent code review: architectural drift + test coverage + implementation quality |
@@ -119,7 +119,7 @@ docs/
   content/              # Content strategy, brand voice, keyword targets (owned by @copywriter-seo)
 .claude/
   agents/               # Specialist agent definitions
-  commands/             # Slash commands (/orchestrate, /review, /release, /checkpoint, /status, /start, /sync-template)
+  skills/               # Workflow skills (/orchestrate, /review, /release, /checkpoint, /status, /start, /sync-template)
   hooks/                # Lifecycle hook scripts (guard-destructive, format-on-write, validate-completion, log-agent)
   rules/                # File-scoped rules (typescript, migrations, tests)
   settings.json         # Hook configuration
@@ -213,9 +213,11 @@ refactor/<description>
 
 ## Key Documentation
 
-@docs/technical/ARCHITECTURE.md
-@docs/technical/DESIGN_SYSTEM.md
-@docs/technical/DECISIONS.md
-@docs/technical/API.md
-@docs/technical/DATABASE.md
-@docs/user/USER_GUIDE.md
+The `docs/` tree is created during onboarding (`/start`) from `.claude/templates/`. Once it exists, consult these files as needed — read the one relevant to the task rather than all of them:
+
+- `docs/technical/ARCHITECTURE.md` — system design and component overview
+- `docs/technical/DESIGN_SYSTEM.md` — design tokens, UX specs (owned by @ui-ux-designer)
+- `docs/technical/DECISIONS.md` — Architecture Decision Records
+- `docs/technical/API.md` — API reference
+- `docs/technical/DATABASE.md` — schema and migrations
+- `docs/user/USER_GUIDE.md` — user-facing documentation

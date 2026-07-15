@@ -87,7 +87,7 @@ Using the answers collected in Phase 1, update the following files in order. Rep
 - Environment commands: dev, build, test, lint, typecheck
 - Stack line in the header
 
-**2.2 — `README.md`** *(copied from `.claude/templates/README.template.md` in step 2.0)*
+**2.2 — `README.md`** *(copied from `.claude/templates/README.md` in step 2.0)*
 
 - Project name and one-sentence description
 - Overview paragraphs (what it does, who it's for, why it exists)

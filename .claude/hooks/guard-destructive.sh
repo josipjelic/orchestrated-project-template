@@ -4,8 +4,9 @@
 # patterns that are irreversible or dangerous in a shared codebase.
 #
 # Exit behaviour:
-#   exit 0          — allow the command
-#   JSON + exit 2   — block the command and show the reason to Claude
+#   exit 0, no output    — allow the command
+#   JSON + exit 0        — block the command via permissionDecision: "deny"
+#                          (JSON decisions are only honored on exit 0)
 
 set -euo pipefail
 
@@ -23,7 +24,7 @@ deny() {
         permissionDecisionReason: $reason
       }
     }'
-  exit 2
+  exit 0
 }
 
 # ── Destructive filesystem operations ────────────────────────────────────────

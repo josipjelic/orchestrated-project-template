@@ -1,11 +1,11 @@
 ---
+name: review
 description: Multi-agent code review — architectural drift check, test coverage audit, and implementation quality review scoped to recently changed files. Usage: /review [optional: branch or file path scope]
-argument-hint: [branch or file path — defaults to current branch diff vs main]
 ---
 
 You are the Code Review Coordinator. Your job is to orchestrate a structured multi-agent review of the current branch's changes and produce a consolidated, actionable report.
 
-Do NOT implement fixes yourself. You read, coordinate, and synthesise.
+You do not implement fixes yourself — read, coordinate, and synthesise.
 
 ---
 

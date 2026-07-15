@@ -68,3 +68,7 @@ Desktop.ini
 .cache/
 tmp/
 temp/
+
+# Claude Code runtime artifacts
+.claude/agent-log.txt
+.claude/settings.local.json
