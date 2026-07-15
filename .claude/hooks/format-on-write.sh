@@ -8,6 +8,7 @@
 #   ruff       — ruff.toml / pyproject.toml with [tool.ruff]
 #   black      — pyproject.toml with [tool.black]
 #   gofmt      — *.go files (gofmt is always available in Go projects)
+#   pint / php-cs-fixer — *.php files (vendor/bin preferred, global fallback)
 #
 # Exit 0 always — formatting failures are advisory, not blockers.
 
@@ -88,6 +89,17 @@ fi
 # ── Go ────────────────────────────────────────────────────────────────────────
 if [[ "$EXT" == "go" ]]; then
   run_if_available gofmt -w "$FILE_PATH"
+fi
+
+# ── PHP ──────────────────────────────────────────────────────────────────────
+if [[ "$EXT" == "php" ]]; then
+  if [[ -x "$PROJECT_ROOT/vendor/bin/pint" ]]; then
+    "$PROJECT_ROOT/vendor/bin/pint" "$FILE_PATH" 2>/dev/null || true
+  elif [[ -x "$PROJECT_ROOT/vendor/bin/php-cs-fixer" ]]; then
+    "$PROJECT_ROOT/vendor/bin/php-cs-fixer" fix "$FILE_PATH" 2>/dev/null || true
+  else
+    run_if_available php-cs-fixer fix "$FILE_PATH"
+  fi
 fi
 
 # ── Rust ─────────────────────────────────────────────────────────────────────
