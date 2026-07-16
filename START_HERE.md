@@ -8,11 +8,41 @@
 
 ## For Claude: Onboarding Protocol
 
-When the user says **"START!"**, execute this onboarding sequence in full. Do not wait for further instructions — begin immediately. Do not skip phases or merge them.
+When the user says **"START!"**, execute this onboarding sequence in full. Do not wait for further instructions — begin immediately. Do not skip phases or merge them. The sequence begins with Phase 0, which selects one of two paths:
+
+- **Path A — new project**: Phases 1–3 below (interview the user, fill docs from answers)
+- **Path B — existing codebase**: Phases 1B–3B (read the code, ask only what it can't answer)
+
+Both paths converge at Phase 4.
 
 ---
 
-### Phase 1: Gather Project Information
+### Phase 0: Detect Project Mode
+
+Run these read-only checks from the repo root before asking the user anything.
+
+**Template-shipped paths — these NEVER count as existing-project signals:**
+`.claude/`, `.github/PULL_REQUEST_TEMPLATE.md`, `.tasks/`, the `docs/` skeleton (`PRD.md`, `FEATURE_TEMPLATE.md`, and any `AGENTS.md`), `CLAUDE.md`, `README.md`, `TODO.md`, `START_HERE.md`, `install.sh`, `.mcp.json`, `.gitignore`, `LICENSE`, `.git/`.
+
+**Existing-codebase signals — any ONE of these selects Path B:**
+
+1. **Dependency manifest or lockfile** anywhere outside `.claude/` and vendored dirs (`node_modules/`, `vendor/`): `package.json`, `pyproject.toml`, `requirements.txt`, `go.mod`, `Cargo.toml`, `composer.json`, `Gemfile`, `pom.xml`, `build.gradle*`, `mix.exs`, `*.csproj`, or any lockfile
+2. **Source code**: a `src/`, `app/`, `lib/`, `cmd/`, `pkg/`, or `tests/` directory, or any source file (`*.ts`, `*.tsx`, `*.js`, `*.py`, `*.go`, `*.rs`, `*.php`, `*.rb`, `*.java`, `*.cs`, ...) outside the template-shipped paths (`.claude/hooks/*.sh` don't count)
+3. **Infra**: a `Dockerfile`, `docker-compose*`, a migrations directory, or `.github/workflows/` content beyond what the template ships
+4. **Git history** touching paths outside the template-shipped list (secondary signal — never sufficient on its own)
+
+A quick sweep like `ls -A` plus `find . -maxdepth 3 \( -path ./.claude -o -path ./node_modules -o -path ./.git \) -prune -o -type f -print` covers signals 1–3.
+
+**Decide:**
+- Zero signals → **Path A (new project)**
+- One or more file-based signals (1–3) → **Path B (existing codebase)**
+- Only weak or ambiguous evidence (e.g., a lone `.editorconfig`, git history but no files) → ask the user which mode applies
+
+**Always confirm the detected mode with the user in one line before proceeding**, naming the evidence — e.g., "This looks like an **existing codebase** (signals: `package.json`, `src/`, `migrations/`). Proceed in that mode?" Wait for the answer.
+
+---
+
+### Phase 1: Gather Project Information (Path A — new project)
 
 Ask the user questions in conversational groups — 3 to 4 at a time. Wait for answers before continuing to the next group. Do not present all questions at once.
 
@@ -54,7 +84,7 @@ Ask the user questions in conversational groups — 3 to 4 at a time. Wait for a
 
 ---
 
-### Phase 2: Fill in the Documentation
+### Phase 2: Fill in the Documentation (Path A — new project)
 
 #### 2.0 — Copy templates into place
 
@@ -147,7 +177,7 @@ Using the answers from Groups 1, 4, and 6, write in plain, non-technical languag
 
 ---
 
-### Phase 3: Build the Initial Backlog
+### Phase 3: Build the Initial Backlog (Path A — new project)
 
 This is a critical step. **The TODO.md must not be left with placeholder items.** The backlog is the team's work queue — it must reflect real, actionable tasks before development begins.
 
@@ -205,6 +235,91 @@ Task `#000` (initial project setup) is already completed. Keep it in the Complet
 
 ---
 
+## Path B — Existing Codebase
+
+**Standing rule for all of Path B:** facts derivable from code are read, never asked. Anything not derivable from code — product intent, personas, goals, out-of-scope, ambiguous architecture decisions — is asked. Inferences are confirmed with the user, never assumed. Never invent product intent.
+
+### Phase 1B: Investigate the Code, Then Interview for the Gaps
+
+#### 1B.1 — Code investigation (read-only)
+
+Sweep the codebase before asking anything. An `Explore` subagent may be used for the sweep. Read:
+
+- **Manifests and lockfiles** → languages, frameworks, dependency versions, package manager
+- **`scripts` / Makefile / justfile** → dev, build, test, lint, typecheck commands
+- **Config files** → `tsconfig.json`, ESLint/Biome/Prettier, test runner config, `.nvmrc`, `.env.example`
+- **Directory layout** → frontend/backend split, module boundaries
+- **Database** → migrations, ORM models/schema files, docker-compose services
+- **API surface** → route files, controllers, OpenAPI specs
+- **CI/CD** → workflows, Dockerfiles, deploy config
+- **Existing README and any docs**
+
+Produce a fact sheet split into two lists: **confirmed** (read directly from code) and **inferred** (plausible, needs user confirmation).
+
+#### 1B.2 — Interview for the gaps
+
+Same conversational style as Path A — small groups, wait for answers — but ask only what the code can't answer:
+
+**Group 1 — Product:**
+1. What does this product do in one sentence?
+2. Who are the primary users?
+3. What problem does it solve — what are users doing today without it?
+
+**Group 2 — Stack confirmation:**
+Present the **inferred** facts from 1B.1 in one message: "Here's what I found in the code — any corrections?" Also ask for the hosting/deployment target if it isn't evident from the code.
+
+**Group 3 — Requirements:**
+4. Which features are already implemented, and which are still planned? (You'll turn both into FR-XXX requirements — implemented ones marked as such.)
+5. What are the remaining must-have features for v1?
+6. Any non-functional requirements? (performance targets, accessibility level, browser support)
+7. What is explicitly out of scope? Who is the product owner / decision maker?
+
+**Group 4 — Content, goals, and open questions (skip content/SEO if internal tool):**
+8. Public-facing pages? Brand voice? SEO goals?
+9. What does success look like? Any specific metrics?
+10. Are there any open decisions not yet made?
+
+### Phase 2B: Fill in the Documentation
+
+#### 2B.0 — Copy templates into place
+
+As step 2.0, but skip **any** file already present in the project — not just `docs/PRD.md` and `AGENTS.md` files.
+
+- **Never overwrite an existing `README.md`.** If one exists, do not copy the template README at all. Offer once to append a short section describing the agent orchestration setup (`/start`, `/orchestrate`, `TODO.md`, `docs/` layout); if the user declines, leave the README completely untouched.
+- **If `CLAUDE.md` predates the template** (the user merged or kept their own), update its stack/commands/testing sections in place and add any missing sections from `.claude/templates/CLAUDE.md` — do not rewrite it.
+
+#### 2B.1 — Filled from code
+
+Using the fact sheet from 1B.1 (confirmed facts plus user-corrected inferences):
+
+- **`CLAUDE.md`** — project context, tech stack summary, code style, testing conventions, environment commands
+- **`docs/architecture/ARCHITECTURE.md`** — tech stack table with real versions, infrastructure environments, **and** the Frontend Architecture, Backend Architecture, and Data Flow sections (unlike Path A, the code exists — document it)
+- **`docs/database/DATABASE.md`** — schema from migrations and ORM models
+- **`docs/backend/API.md`** — endpoints from route files, controllers, or OpenAPI specs
+- **`docs/frontend/FRONTEND.md`** — full: framework, directory layout, routing, state management, styling
+- **`docs/backend/BACKEND.md`** — full: module layout, business logic domains, jobs, integrations
+- **`docs/devops/DEVOPS.md`** — full: environments, CI/CD pipeline, containers, deployment, from workflows and Docker config
+- **`docs/architecture/DECISIONS.md`** — ADR-001 records the *existing* stack: Context = pre-existing codebase choices, Decision = document as-is, Consequences = observed trade-offs
+- **`docs/design/DESIGN_SYSTEM.md`** — document tokens and components only if a design system exists in code; otherwise leave as template
+
+#### 2B.2 — Filled from user answers
+
+- **`docs/PRD.md`** — executive summary, personas, functional requirements: implemented features as numbered FR-XXX items grouped under an **"Implemented"** heading per feature area, remaining work as normal FRs; NFRs, out of scope, open questions
+- **`docs/stakeholders/STAKEHOLDER_BRIEF.md`** — as 2.7
+- **`docs/content/CONTENT_STRATEGY.md`** — as 2.6 (or `[N/A — internal tool]`)
+
+#### 2B.3 — Left as template
+
+- **`docs/user/USER_GUIDE.md`** — needs product walkthroughs; note it as follow-up work for @documentation-writer
+
+### Phase 3B: Build the Initial Backlog
+
+- Derive tasks from `docs/PRD.md` exactly as Phase 3 (3.1–3.4), but **only from unimplemented FRs** — implemented features do not become tasks.
+- Run one `grep -rn "TODO\|FIXME"` sweep over the source (excluding vendored dirs). Present notable hits to the user and ask: "Should any of these become backlog tasks, and what are your current priorities?" The user decides — do not auto-create tasks from comments.
+- Placeholder removal (`#001`–`#008`) and `#000` handling are identical to 3.3 Step C and 3.4.
+
+---
+
 ### Phase 4: Review with the User
 
 After completing all documentation and the initial backlog, present a structured summary:
@@ -244,6 +359,11 @@ Backlog ([N] tasks):
 Does everything look correct? Any changes before we start building?
 ```
 
+**In existing-codebase mode (Path B)**, extend the summary with:
+- `Derived from code: ARCHITECTURE, DATABASE, API, FRONTEND, BACKEND, DEVOPS, CLAUDE.md`
+- `Preserved untouched: README.md (existing), [any other pre-existing files]`
+- Implemented vs. planned FR counts in the PRD line (e.g., "docs/PRD.md — 12 FRs: 7 implemented, 5 planned")
+
 Make any corrections the user requests. Re-run any affected file updates.
 
 ---
@@ -263,7 +383,10 @@ Do not delete this file before the user says they're happy. "Looks good" or "yes
 
 Use this to verify everything is done before asking for confirmation in Phase 4.
 
-**Documentation**
+**Both paths**
+- [ ] Project mode detected and confirmed with the user (Phase 0)
+
+**Documentation — Path A (new project)**
 - [ ] Templates copied from `.claude/templates/` to `docs/` and `README.md` (step 2.0)
 - [ ] `CLAUDE.md` — all placeholders replaced, no `[square brackets]` remaining (or explicitly marked `[TBD]`)
 - [ ] `README.md` — all placeholders replaced (copied from `.claude/templates/README.md`)
@@ -276,7 +399,17 @@ Use this to verify everything is done before asking for confirmation in Phase 4.
 - [ ] `docs/stakeholders/STAKEHOLDER_BRIEF.md` — project summary, goals, and scope filled in from Phase 1 answers
 - [ ] `docs/content/CONTENT_STRATEGY.md` — brand voice and personas filled in (or marked `[N/A]` if internal tool with no public-facing pages)
 
-**Backlog**
+**Documentation — Path B (existing codebase)**
+- [ ] Code investigation completed; inferred facts confirmed or corrected by the user (Phase 1B)
+- [ ] Pre-existing `README.md` not overwritten (orchestration section appended only with permission)
+- [ ] Pre-existing `CLAUDE.md` updated in place, not rewritten
+- [ ] `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `FRONTEND.md`, `BACKEND.md`, `DEVOPS.md` filled from code
+- [ ] `DECISIONS.md` — ADR-001 documents the existing stack and its trade-offs
+- [ ] `docs/PRD.md` distinguishes implemented FRs from planned FRs
+- [ ] TODO/FIXME comment harvest presented to the user (tasks created only where the user said so)
+- [ ] `STAKEHOLDER_BRIEF.md` and `CONTENT_STRATEGY.md` filled from interview answers (or `[N/A]`)
+
+**Backlog (both paths — Path B: unimplemented FRs only)**
 - [ ] `TODO.md` contains only real tasks — no placeholder `#001`–`#008` entries remain
 - [ ] Every TODO item has a corresponding `.tasks/NNN-*.md` file
 - [ ] Every `.tasks/NNN-*.md` file has: description, acceptance criteria, `prd_refs`, `agent`, `created_at`

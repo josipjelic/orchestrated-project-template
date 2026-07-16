@@ -51,7 +51,7 @@ The installer is **non-destructive** — it only adds what's missing and never o
 - `.tasks/TASK_TEMPLATE.md` and `.github/PULL_REQUEST_TEMPLATE.md` — only if absent
 - Marks hook scripts executable and appends Claude runtime artifacts to `.gitignore`
 
-If you already had a `CLAUDE.md` or `.mcp.json`, merge the template versions by hand (see `.claude/templates/CLAUDE.md`). Then open the project in Claude Code and run `/start`, mentioning it's an existing codebase — Claude reads the code and fills in `CLAUDE.md`, `docs/PRD.md`, `TODO.md`, and `docs/` to match reality instead of interviewing you from scratch.
+If you already had a `CLAUDE.md` or `.mcp.json`, merge the template versions by hand (see `.claude/templates/CLAUDE.md`). Then open the project in Claude Code and run `/start` — it auto-detects the existing codebase, reads the code, and fills `CLAUDE.md`, `docs/PRD.md`, `TODO.md`, and the technical docs in `docs/` from what it finds, asking you only the product questions the code can't answer. It never overwrites your existing `README.md`.
 
 Prefer not to pipe to bash? Clone the repo and copy the same paths manually, or review [`install.sh`](install.sh) first — it's ~50 lines.
 
@@ -65,7 +65,7 @@ Agents use `gh` directly for GitHub operations (issues, PRs, CI status). One-tim
 
 ### 3. Open it in Claude Code and run `/start`
 
-Claude will read `START_HERE.md` and begin the onboarding sequence — asking questions about your project and filling in all the documentation placeholders automatically.
+Claude will read `START_HERE.md` and begin the onboarding sequence — first detecting whether this is a new project or an existing codebase. New project: it interviews you and fills in all the documentation placeholders. Existing codebase: it reads the code, fills the docs from what it finds, and asks only what the code can't answer.
 
 ### 4. Start building
 

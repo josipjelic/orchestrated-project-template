@@ -65,7 +65,8 @@ merge the template versions by hand (see .claude/templates/CLAUDE.md).
 
 Next steps:
   1. Open the project in Claude Code
-  2. Run /start and mention this is an existing codebase — Claude will read the
-     code and fill in CLAUDE.md, docs/PRD.md, TODO.md, and the rest of docs/ to match reality
+  2. Run /start — Claude auto-detects the existing codebase, reads the code, and
+     fills CLAUDE.md, docs/ (architecture, API, database, frontend, devops),
+     docs/PRD.md, and TODO.md to match reality — asking only what the code can't answer
   3. Pull future template updates any time with /sync-template
 EOF
