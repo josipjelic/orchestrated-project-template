@@ -24,7 +24,7 @@ Route work that falls within a specialist's domain to that agent — implementat
 | `ui-ux-designer` | UX & design system | User flows, wireframes, component specs, accessibility |
 | `database-expert` | Schema & queries | Migrations, schema design, query optimization |
 | `qa-engineer` | Testing (Playwright) | E2E tests, test strategy, coverage gaps |
-| `documentation-writer` | Living docs | User guide updates, post-feature documentation |
+| `documentation-writer` | Living docs (users, developers, stakeholders) | Post-feature doc sweeps, user guide, stakeholder brief, changelog, developer-doc freshness |
 | `cicd-engineer` | CI/CD & GitHub Actions | Pipelines, deployments, branch protection, release automation |
 | `docker-expert` | Containerization | Dockerfiles, docker-compose, image optimization, container networking |
 | `copywriter-seo` | Copy & SEO | Landing page copy, marketing content, meta tags, keyword strategy, structured data specs, brand voice |
@@ -35,10 +35,10 @@ Route work that falls within a specialist's domain to that agent — implementat
 
 These apply to all agents at all times. No exceptions without explicit human instruction.
 
-1. **PRD.md requires explicit human approval to modify.** Do not edit it unless the human has clearly instructed you to do so in the current conversation. Read it to understand requirements.
+1. **docs/PRD.md requires explicit human approval to modify.** Do not edit it unless the human has clearly instructed you to do so in the current conversation. Read it to understand requirements.
 2. **TODO.md is the living backlog.** Agents may add items, mark items complete, and move items to "Completed". Preserve section order and existing item priority — do not reorder items within a section unless explicitly asked to reprioritize.
 3. **All commits use Conventional Commits format** (see Git Conventions below).
-4. **Update the relevant `docs/` file** after every significant change before marking a task complete.
+4. **All project documentation lives in `docs/`** (root-level exceptions: `README.md`, `CHANGELOG.md`, `TODO.md`). Never create documentation files elsewhere, and update the relevant `docs/` file after every significant change before marking a task complete.
 5. **Run tests before marking any implementation task complete.**
 6. **Never hardcode secrets, credentials, or environment-specific values** in source code.
 7. **Consult `docs/technical/DECISIONS.md`** before proposing changes that may conflict with prior architectural decisions.
@@ -113,9 +113,11 @@ src/                    # Application source code
   lib/                  # Utilities, helpers, shared logic
 tests/
   e2e/                  # Playwright E2E tests (*.spec.ts)
-docs/
+docs/                   # ALL project documentation lives here
+  PRD.md                # Product requirements — read-only without human approval
   user/USER_GUIDE.md    # User-facing documentation
-  technical/            # Architecture, API, DB, decisions, design system (DESIGN_SYSTEM.md owned by @ui-ux-designer)
+  stakeholders/         # STAKEHOLDER_BRIEF.md — plain-language status for non-technical stakeholders (owned by @documentation-writer)
+  technical/            # Architecture, API, DB, decisions, design system, frontend, backend, devops
   content/              # Content strategy, brand voice, keyword targets (owned by @copywriter-seo)
 .claude/
   agents/               # Specialist agent definitions
@@ -212,9 +214,14 @@ refactor/<description>
 
 Consult these files as needed — read the one relevant to the task rather than all of them:
 
+- `docs/PRD.md` — product requirements (read-only without human approval)
 - `docs/technical/ARCHITECTURE.md` — system design and component overview
 - `docs/technical/DESIGN_SYSTEM.md` — design tokens, UX specs (owned by @ui-ux-designer)
 - `docs/technical/DECISIONS.md` — Architecture Decision Records
 - `docs/technical/API.md` — API reference
 - `docs/technical/DATABASE.md` — schema and migrations
+- `docs/technical/FRONTEND.md` — frontend architecture and conventions (owned by @frontend-developer)
+- `docs/technical/BACKEND.md` — backend services, jobs, integrations (owned by @backend-developer)
+- `docs/technical/DEVOPS.md` — environments, pipeline, deployment runbook (owned by @cicd-engineer)
 - `docs/user/USER_GUIDE.md` — user-facing documentation
+- `docs/stakeholders/STAKEHOLDER_BRIEF.md` — plain-language status for stakeholders (owned by @documentation-writer)

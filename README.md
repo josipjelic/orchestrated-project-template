@@ -46,11 +46,11 @@ curl -fsSL https://raw.githubusercontent.com/josipjelic/orchestrated-project-tem
 The installer is **non-destructive** — it only adds what's missing and never overwrites your files:
 
 - `.claude/` — agents, skills, hooks, rules, `settings.json`, doc templates (missing files only)
-- `.mcp.json`, `CLAUDE.md`, `PRD.md`, `TODO.md`, `START_HERE.md` — only if absent
+- `.mcp.json`, `CLAUDE.md`, `docs/PRD.md`, `TODO.md`, `START_HERE.md` — only if absent
 - `.tasks/TASK_TEMPLATE.md` and `.github/PULL_REQUEST_TEMPLATE.md` — only if absent
 - Marks hook scripts executable and appends Claude runtime artifacts to `.gitignore`
 
-If you already had a `CLAUDE.md` or `.mcp.json`, merge the template versions by hand (see `.claude/templates/CLAUDE.md`). Then open the project in Claude Code and run `/start`, mentioning it's an existing codebase — Claude reads the code and fills in `CLAUDE.md`, `PRD.md`, `TODO.md`, and `docs/` to match reality instead of interviewing you from scratch.
+If you already had a `CLAUDE.md` or `.mcp.json`, merge the template versions by hand (see `.claude/templates/CLAUDE.md`). Then open the project in Claude Code and run `/start`, mentioning it's an existing codebase — Claude reads the code and fills in `CLAUDE.md`, `docs/PRD.md`, `TODO.md`, and `docs/` to match reality instead of interviewing you from scratch.
 
 Prefer not to pipe to bash? Clone the repo and copy the same paths manually, or review [`install.sh`](install.sh) first — it's ~50 lines.
 
@@ -118,7 +118,6 @@ Shows a diff and asks for confirmation before changing anything. Local-only file
 
 ```
 ├── CLAUDE.md                     # Master Claude instructions (auto-loaded every session)
-├── PRD.md                        # Product Requirements Document — agents read, never modify
 ├── TODO.md                       # Prioritized backlog — humans curate, agents consult
 ├── START_HERE.md                 # Onboarding protocol — deleted after setup
 ├── .mcp.json                     # MCP server config (sequential-thinking, context7)
@@ -158,11 +157,12 @@ Shows a diff and asks for confirmation before changing anything. Local-only file
 │   │   └── tests.md              # *.spec.ts, *.test.ts — POM, data-testid, no test.only
 │   └── templates/                # Blank doc templates — synced from upstream via /sync-template
 │       ├── CLAUDE.md             # Master Claude instructions template
-│       ├── PRD.md                # Product requirements template
 │       ├── README.md             # Project README template
 │       ├── docs/
-│       │   ├── technical/        # ARCHITECTURE.md, DESIGN_SYSTEM.md, DECISIONS.md, API.md, DATABASE.md
+│       │   ├── PRD.md            # Product requirements template
+│       │   ├── technical/        # ARCHITECTURE.md, DESIGN_SYSTEM.md, DECISIONS.md, API.md, DATABASE.md, FRONTEND.md, BACKEND.md, DEVOPS.md
 │       │   ├── user/             # USER_GUIDE.md
+│       │   ├── stakeholders/     # STAKEHOLDER_BRIEF.md
 │       │   └── content/          # CONTENT_STRATEGY.md
 │       └── .tasks/
 │           └── TASK_TEMPLATE.md  # Task file template
@@ -173,13 +173,19 @@ Shows a diff and asks for confirmation before changing anything. Local-only file
 ├── .tasks/                       # Detailed task files — one per TODO item
 │   └── TASK_TEMPLATE.md          # Copy this when creating new tasks
 │
-└── docs/                         # Created during onboarding from .claude/templates/
+└── docs/                         # All project documentation lives here
+    ├── PRD.md                    # Product Requirements Document — agents read, never modify
     ├── user/USER_GUIDE.md        # How the system is used (user perspective)
+    ├── stakeholders/
+    │   └── STAKEHOLDER_BRIEF.md  # Plain-language status & scope for non-technical stakeholders
     ├── technical/
     │   ├── ARCHITECTURE.md       # System design & component overview
     │   ├── DESIGN_SYSTEM.md      # Design tokens, UX specs, component inventory (@ui-ux-designer)
     │   ├── API.md                # API reference (updated after every endpoint)
     │   ├── DATABASE.md           # Schema, migrations, query patterns
+    │   ├── FRONTEND.md           # Frontend architecture, conventions, state & routing
+    │   ├── BACKEND.md            # Backend services, business logic, jobs, integrations
+    │   ├── DEVOPS.md             # Environments, pipeline, deployment & operations runbook
     │   └── DECISIONS.md          # Architecture Decision Records (ADR log)
     └── content/
         └── CONTENT_STRATEGY.md   # Brand voice, keyword targets, copy library, technical SEO specs
@@ -197,15 +203,15 @@ Models are assigned by **alias** (`opus`, `sonnet`, `haiku`), so agents automati
 |-------|-------|----------------|------|------------|
 | `project-manager` | Sonnet | Backlog governance, sprint planning, agent coordination | `TODO.md` | `gh` CLI |
 | `systems-architect` | Opus | High-level design, tech decisions, ADRs | `ARCHITECTURE.md`, `DECISIONS.md` | `sequential-thinking` |
-| `frontend-developer` | Sonnet | UI components, pages, client-side logic | Frontend section of `ARCHITECTURE.md` | `context7` |
+| `frontend-developer` | Sonnet | UI components, pages, client-side logic | `FRONTEND.md`, Frontend section of `ARCHITECTURE.md` | `context7` |
 | `react-native-developer` | Sonnet | Mobile screens, navigation, native modules, platform-specific code | Mobile section of `ARCHITECTURE.md` | `context7` |
-| `backend-developer` | Sonnet | API endpoints, business logic, integrations | `API.md` | `context7`, `gh` CLI |
+| `backend-developer` | Sonnet | API endpoints, business logic, integrations | `API.md`, `BACKEND.md` | `context7`, `gh` CLI |
 | `ui-ux-designer` | Sonnet | UX flows, design system, accessibility specs | `docs/technical/DESIGN_SYSTEM.md` | — |
 | `database-expert` | Sonnet | Schema design, migrations, query optimization | `DATABASE.md` | `context7` |
 | `qa-engineer` | Sonnet | Playwright E2E tests, test strategy | `tests/e2e/` | `gh` CLI |
-| `documentation-writer` | Haiku | User guide, README updates | `USER_GUIDE.md` | — |
-| `cicd-engineer` | Sonnet | GitHub Actions workflows, deployments, branch protection, release automation | `.github/workflows/`, `CICD.md` | `gh` CLI |
-| `docker-expert` | Sonnet | Dockerfiles, docker-compose, image optimization, container networking | `Dockerfile*`, `docker-compose*.yml`, `DOCKER.md` | `context7` |
+| `documentation-writer` | Haiku | Docs for end users, developers & stakeholders | `USER_GUIDE.md`, `STAKEHOLDER_BRIEF.md`, `CHANGELOG.md` | — |
+| `cicd-engineer` | Sonnet | GitHub Actions workflows, deployments, branch protection, release automation | `.github/workflows/`, `DEVOPS.md` | `gh` CLI |
+| `docker-expert` | Sonnet | Dockerfiles, docker-compose, image optimization, container networking | `Dockerfile*`, `docker-compose*.yml`, Containers section of `DEVOPS.md` | `context7` |
 | `copywriter-seo` | Sonnet | Conversion copy, brand voice, keyword strategy, on-page SEO, structured data specs | `docs/content/CONTENT_STRATEGY.md` | — |
 
 Claude selects agents automatically based on context, or you can invoke them directly.
@@ -226,7 +232,7 @@ feature/<ticket-id>-short-description
 fix/<ticket-id>-short-description
 ```
 
-**PRD is read-only** — `PRD.md` is protected by a three-layer mechanism (warning block, CLAUDE.md rule, and agent system prompts). Agents will refuse to modify it without explicit human instruction.
+**PRD is read-only** — `docs/PRD.md` is protected by a three-layer mechanism (warning block, CLAUDE.md rule, and agent system prompts). Agents will refuse to modify it without explicit human instruction.
 
 **Documentation stays current** — Agents are required to update the relevant `docs/` file before marking any implementation task complete. The `validate-completion.sh` hook warns at the end of every turn if this hasn't happened.
 

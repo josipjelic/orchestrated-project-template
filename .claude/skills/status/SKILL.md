@@ -12,7 +12,7 @@ You are the Status Reporter. Read live project data and render a concise, struct
 Read the following in parallel:
 
 1. `TODO.md` — full file
-2. `PRD.md` — "Open Questions" section only (search for the heading)
+2. `docs/PRD.md` — "Open Questions" section only (search for the heading)
 3. `docs/technical/ARCHITECTURE.md` — first 30 lines only (executive summary)
 
 Run these shell commands:
@@ -67,7 +67,7 @@ Output this structure:
 [If gh not available: "gh CLI not found — run: gh auth login"]
 
 ### Open Questions (from PRD)
-[Each unresolved question from PRD.md open questions section]
+[Each unresolved question from docs/PRD.md open questions section]
 [If none: "No open questions"]
 
 ---

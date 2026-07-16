@@ -16,7 +16,7 @@ blocked_by: []
 
 ## Description
 
-Bootstrap the project using the Claude development template. Create all scaffold files: CLAUDE.md, PRD.md, README.md, TODO.md, agent definitions, documentation templates, PR template, and .gitignore.
+Bootstrap the project using the Claude development template. Create all scaffold files: CLAUDE.md, docs/PRD.md, README.md, TODO.md, agent definitions, documentation templates, PR template, and .gitignore.
 
 ## Acceptance Criteria
 

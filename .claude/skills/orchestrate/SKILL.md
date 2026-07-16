@@ -17,7 +17,7 @@ Read these files first — agents given stale or incorrect project context produ
 2. Read `docs/technical/DECISIONS.md` — check for prior architectural decisions that constrain the approach.
 3. Read `docs/technical/ARCHITECTURE.md` — understand current system state.
 4. Read `TODO.md` — check if this task is already tracked or if related work is in progress.
-5. Read `PRD.md` — identify which functional requirements this task relates to.
+5. Read `docs/PRD.md` — identify which functional requirements this task relates to.
 
 ---
 
@@ -187,7 +187,7 @@ You are being invoked as part of an orchestrated execution of the following task
 **Your specific subtask**: [precise description of what you must produce]
 **Feature branch**: [branch name — all your changes go on this branch]
 **Task IDs**: [NNN list for your subtask(s) — update .tasks/ files as you work]
-**PRD requirements**: [FR-XXX list or "see PRD.md — no specific FR identified"]
+**PRD requirements**: [FR-XXX list or "see docs/PRD.md — no specific FR identified"]
 
 **Context from prior waves**:
 [For each prior wave, list what the agent did and which docs they updated:]
@@ -280,5 +280,5 @@ When all waves complete, present a consolidated report:
 - Don't skip the user confirmation gate in Phase 4.
 - Don't silently continue past a failed wave — stop and ask.
 - Only invoke agents listed in CLAUDE.md.
-- PRD.md is read-only — reference it for FR numbers but never modify it.
+- docs/PRD.md is read-only — reference it for FR numbers but never modify it.
 - Agents own their docs. Do not write to docs owned by another agent.

@@ -1,14 +1,14 @@
 # Content Strategy
 
 > **Owner**: @copywriter-seo
-> **Personas**: Defined in `PRD.md` — always read before writing copy
+> **Personas**: Defined in `docs/PRD.md` — always read before writing copy
 > **Last updated**: [YYYY-MM-DD]
 
 ---
 
 ## Overview
 
-[2–3 sentences: what this product does, who it's for, and the core promise that all content should reinforce. Must align with PRD.md — do not contradict it.]
+[2–3 sentences: what this product does, who it's for, and the core promise that all content should reinforce. Must align with docs/PRD.md — do not contradict it.]
 
 **Primary value proposition**: [One sentence. The single most compelling reason to choose this product.]
 
@@ -53,7 +53,7 @@
 
 ## Target Personas
 
-> Personas are defined in `PRD.md`. This section captures only the copy-relevant summary for each.
+> Personas are defined in `docs/PRD.md`. This section captures only the copy-relevant summary for each.
 
 ### [Persona 1 Name]
 

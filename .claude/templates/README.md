@@ -84,11 +84,12 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ├── tests/
 │   └── e2e/              # Playwright E2E tests
 ├── docs/
+│   ├── PRD.md            # Product requirements (source of truth)
 │   ├── user/             # User-facing documentation
-│   └── technical/        # Architecture, API, database docs
+│   ├── stakeholders/     # Plain-language docs for non-technical stakeholders
+│   └── technical/        # Architecture, API, database, frontend, backend, devops docs
 ├── .claude/agents/       # Claude Code specialist agents
 ├── public/               # Static assets
-├── PRD.md                # Product requirements (source of truth)
 ├── TODO.md               # Project backlog
 └── CLAUDE.md             # Claude AI instructions
 ```

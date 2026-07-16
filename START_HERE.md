@@ -66,14 +66,18 @@ Before filling in any documentation, copy the blank templates from `.claude/temp
 .claude/templates/docs/technical/DECISIONS.md     →  docs/technical/DECISIONS.md
 .claude/templates/docs/technical/API.md           →  docs/technical/API.md
 .claude/templates/docs/technical/DATABASE.md      →  docs/technical/DATABASE.md
+.claude/templates/docs/technical/FRONTEND.md      →  docs/technical/FRONTEND.md
+.claude/templates/docs/technical/BACKEND.md       →  docs/technical/BACKEND.md
+.claude/templates/docs/technical/DEVOPS.md        →  docs/technical/DEVOPS.md
 .claude/templates/docs/user/USER_GUIDE.md         →  docs/user/USER_GUIDE.md
+.claude/templates/docs/stakeholders/STAKEHOLDER_BRIEF.md → docs/stakeholders/STAKEHOLDER_BRIEF.md
 .claude/templates/docs/content/CONTENT_STRATEGY.md → docs/content/CONTENT_STRATEGY.md
 .claude/templates/README.md                       →  README.md  (the project README — replaces the template's own)
 ```
 
 Create parent directories as needed. Do not modify the files inside `.claude/templates/` — they are the upstream originals.
 
-`CLAUDE.md` and `PRD.md` are already present at the project root and do not need copying.
+`CLAUDE.md` (project root) and `docs/PRD.md` are already present and do not need copying.
 
 Using the answers collected in Phase 1, update the following files in order. Replace every `[placeholder]` with real content. If the user doesn't know an answer yet, use `[TBD]` — never leave the original template placeholder text.
 
@@ -95,7 +99,7 @@ Using the answers collected in Phase 1, update the following files in order. Rep
 - Getting Started: prerequisites, install steps, run commands
 - Environment variables table: list all known required vars with descriptions (no values)
 
-**2.3 — `PRD.md`**
+**2.3 — `docs/PRD.md`**
 
 - Executive summary (3–5 sentences from the project description and goals)
 - Problem statement: current situation, the problem, why now
@@ -133,10 +137,23 @@ Using the answers from Group 5:
 - Overview and primary value proposition: the one sentence that all copy must reinforce
 - Brand Voice table: fill in the four voice dimensions (formality, energy, personality, authority) based on the tone the user described; if no tone was defined, leave as `[TBD — define with @copywriter-seo]`
 - Tone-by-context matrix: fill in the marketing headline and error message rows at minimum; leave others as `[TBD]`
-- Target personas: one entry per persona from PRD.md — summarise their job-to-be-done and biggest objection in copy terms
+- Target personas: one entry per persona from docs/PRD.md — summarise their job-to-be-done and biggest objection in copy terms
 - Keyword strategy: list any specific keywords the user mentioned; mark volume and difficulty as `[verify]`; leave the table otherwise populated with `[TBD]` rows
 - Canonical domain: fill in the primary domain and chosen www/non-www preference if known; otherwise `[TBD]`
 - Leave the Page Copy Library, CTA Library, and Redirect Map as blank templates — they will be filled in by @copywriter-seo as pages are written
+
+**2.7 — `docs/stakeholders/STAKEHOLDER_BRIEF.md`**
+
+Using the answers from Groups 1, 4, and 6, write in plain, non-technical language:
+- What the product is and who it's for
+- The v1 goals and success metrics
+- What is in scope and out of scope for v1
+- Leave the Status and Timeline sections as templates — @documentation-writer keeps them current as work progresses
+
+**2.8 — `docs/technical/FRONTEND.md`, `BACKEND.md`, `DEVOPS.md`**
+
+- Fill in only the stack/tooling headers from the Group 2 answers
+- Leave the remaining sections as templates — they are filled in by the specialist agents as implementation progresses
 
 ---
 
@@ -146,7 +163,7 @@ This is a critical step. **The TODO.md must not be left with placeholder items.*
 
 #### 3.1 — Derive tasks from the PRD
 
-Read through the functional requirements in `PRD.md` and break them down into concrete, implementable tasks. For each feature area, think through what needs to happen end-to-end:
+Read through the functional requirements in `docs/PRD.md` and break them down into concrete, implementable tasks. For each feature area, think through what needs to happen end-to-end:
 
 - Does it need a database schema? → task tagged `[area: database]`
 - Does it need an API endpoint? → task tagged `[area: backend]`
@@ -213,11 +230,13 @@ After completing all documentation and the initial backlog, present a structured
 ### Documentation filled in
 - CLAUDE.md — stack, conventions, commands
 - README.md — overview, getting started, env vars
-- PRD.md — [X] functional requirements across [Y] feature areas, [Z] personas
+- docs/PRD.md — [X] functional requirements across [Y] feature areas, [Z] personas
 - ARCHITECTURE.md — tech stack and infrastructure
 - DESIGN_SYSTEM.md — design/UX templates in place (refined by @ui-ux-designer as UI ships)
 - DECISIONS.md — ADR-001: [tech stack decision title]
 - CONTENT_STRATEGY.md — [brand voice / keyword targets filled in | marked N/A for internal tool]
+- STAKEHOLDER_BRIEF.md — plain-language summary, goals, and scope
+- FRONTEND.md / BACKEND.md / DEVOPS.md — stack headers filled in, sections ready for implementation
 
 ### Initial Backlog
 Up Next ([N] tasks):
@@ -258,10 +277,12 @@ Use this to verify everything is done before asking for confirmation in Phase 4.
 - [ ] Templates copied from `.claude/templates/` to `docs/` and `README.md` (step 2.0)
 - [ ] `CLAUDE.md` — all placeholders replaced, no `[square brackets]` remaining (or explicitly marked `[TBD]`)
 - [ ] `README.md` — all placeholders replaced (copied from `.claude/templates/README.md`)
-- [ ] `PRD.md` — executive summary, personas, numbered FR-XXX requirements, NFRs, out of scope, open questions
+- [ ] `docs/PRD.md` — executive summary, personas, numbered FR-XXX requirements, NFRs, out of scope, open questions
 - [ ] `docs/technical/ARCHITECTURE.md` — tech stack table and infrastructure environments filled in
 - [ ] `docs/technical/DESIGN_SYSTEM.md` — copied from template (placeholder tables OK until design work begins)
 - [ ] `docs/technical/DECISIONS.md` — ADR-001 filled in with real tech stack rationale
+- [ ] `docs/technical/FRONTEND.md`, `BACKEND.md`, `DEVOPS.md` — copied from templates (placeholder sections OK until implementation begins)
+- [ ] `docs/stakeholders/STAKEHOLDER_BRIEF.md` — project summary, goals, and scope filled in from Phase 1 answers
 - [ ] `docs/content/CONTENT_STRATEGY.md` — brand voice and personas filled in (or marked `[N/A]` if internal tool with no public-facing pages)
 
 **Backlog**

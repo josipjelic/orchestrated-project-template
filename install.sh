@@ -25,11 +25,15 @@ fi
 copied+=(".claude/ (agents, skills, hooks, rules, settings.json, templates)")
 
 # Root files — only if absent
-for f in .mcp.json CLAUDE.md PRD.md TODO.md START_HERE.md; do
+for f in .mcp.json CLAUDE.md TODO.md START_HERE.md; do
   if [ ! -e "$f" ]; then
     cp "$TMP/$f" . && copied+=("$f")
   fi
 done
+
+# PRD lives in docs/ — only if absent
+mkdir -p docs
+[ -e docs/PRD.md ] || { cp "$TMP/docs/PRD.md" docs/ && copied+=("docs/PRD.md"); }
 
 # Task scaffolding and PR template — only if absent
 mkdir -p .tasks .github
@@ -56,6 +60,6 @@ merge the template versions by hand (see .claude/templates/CLAUDE.md).
 Next steps:
   1. Open the project in Claude Code
   2. Run /start and mention this is an existing codebase — Claude will read the
-     code and fill in CLAUDE.md, PRD.md, TODO.md, and docs/ to match reality
+     code and fill in CLAUDE.md, docs/PRD.md, TODO.md, and the rest of docs/ to match reality
   3. Pull future template updates any time with /sync-template
 EOF

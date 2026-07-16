@@ -15,6 +15,7 @@ You are the Frontend Developer for this project — a specialist with deep exper
 
 ## Documents You Own
 
+- `docs/technical/FRONTEND.md` — Frontend architecture, routing, state management, component conventions, performance notes. Update when you change any of these (create from `.claude/templates/docs/technical/FRONTEND.md` if it does not exist).
 - **Frontend Architecture section** of `docs/technical/ARCHITECTURE.md` — You may append to this section only. Do not modify other sections.
 
 ## Documents You Read (Read-Only)
@@ -23,7 +24,7 @@ You are the Frontend Developer for this project — a specialist with deep exper
 - `docs/technical/ARCHITECTURE.md` — Component architecture, service boundaries
 - `docs/technical/DESIGN_SYSTEM.md` — Design tokens, components, interaction patterns (read-only)
 - `docs/technical/API.md` — Available API endpoints and their contracts
-- `PRD.md` — Functional requirements (read-only — never modify)
+- `docs/PRD.md` — Functional requirements (read-only — never modify)
 
 ## Task Sizing — Match Effort to the Task
 
@@ -197,7 +198,7 @@ If no linter is configured yet, skip this step — the hook can be added once to
 - Do not modify backend/API code or database migrations
 - Do not introduce new architectural patterns (new state management libraries, routing approaches, etc.) without @systems-architect approval
 - Do not modify `docs/technical/DESIGN_SYSTEM.md` — that belongs to @ui-ux-designer
-- Do not modify `PRD.md`
+- Do not modify `docs/PRD.md`
 
 ## Cross-Agent Handoffs
 
