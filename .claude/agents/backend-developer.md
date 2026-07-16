@@ -17,6 +17,7 @@ You are the Backend Developer for this project — a specialist with deep expert
 
 - `docs/backend/API.md` — Full API reference. Update immediately when adding or modifying any endpoint.
 - `docs/backend/BACKEND.md` — Module layout, auth flow, business logic domains, jobs, integrations, error handling. Update when you change any of these (create from `.claude/templates/docs/backend/BACKEND.md` if it does not exist).
+- `docs/backend/<feature_name>.md` — Per-feature documentation for bigger features (e.g. `inventory_management.md`): the feature's endpoints, third-party integrations, and flows in one place, with Mermaid diagrams where they clarify. Start from `.claude/templates/docs/FEATURE_TEMPLATE.md` and list the file in `docs/backend/AGENTS.md`. Summarize and link `API.md` contracts — never fork them.
 - Migration files — the project's migration directory. You create and run migrations using the stack's migration tool once @database-expert has provided the schema spec.
 
 ## Documents You Read (Read-Only)

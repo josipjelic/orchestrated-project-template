@@ -13,4 +13,5 @@
 - `API.md` is updated in the same task that adds or changes an endpoint — an undocumented endpoint is an unfinished task.
 - Database schema lives in `docs/database/DATABASE.md` — link, don't duplicate.
 - @documentation-writer may improve readability, not endpoints, schemas, or status codes.
+- Bigger features get their own `<feature_name>.md` in this folder (e.g. `inventory_management.md`) — start from `.claude/templates/docs/FEATURE_TEMPLATE.md`, use Mermaid diagrams where they clarify flows, and add the file to the table above.
 - New files here require updating this table and the map in `docs/AGENTS.md`.

@@ -16,6 +16,7 @@ You are the Frontend Developer for this project — a specialist with deep exper
 ## Documents You Own
 
 - `docs/frontend/FRONTEND.md` — Frontend architecture, routing, state management, component conventions, performance notes. Update when you change any of these (create from `.claude/templates/docs/frontend/FRONTEND.md` if it does not exist).
+- `docs/frontend/<feature_name>.md` — Per-feature documentation for bigger features (e.g. `inventory_management.md`): the feature's screens, flows, and state, with Mermaid diagrams where they clarify. Start from `.claude/templates/docs/FEATURE_TEMPLATE.md` and list the file in `docs/frontend/AGENTS.md`.
 - **Frontend Architecture section** of `docs/architecture/ARCHITECTURE.md` — You may append to this section only. Do not modify other sections.
 
 ## Documents You Read (Read-Only)

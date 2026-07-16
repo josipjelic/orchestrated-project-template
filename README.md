@@ -161,6 +161,7 @@ Shows a diff and asks for confirmation before changing anything. Local-only file
 │       ├── docs/                 # Mirrors the project docs/ tree — every folder ships with its AGENTS.md rules file
 │       │   ├── AGENTS.md         # Top-level docs structure rules & folder map
 │       │   ├── PRD.md            # Product requirements template
+│       │   ├── FEATURE_TEMPLATE.md # Per-feature doc template — endpoints, integrations, Mermaid flows
 │       │   ├── architecture/     # ARCHITECTURE.md, DECISIONS.md
 │       │   ├── frontend/         # FRONTEND.md
 │       │   ├── backend/          # BACKEND.md, API.md
@@ -179,7 +180,8 @@ Shows a diff and asks for confirmation before changing anything. Local-only file
 ├── .tasks/                       # Detailed task files — one per TODO item
 │   └── TASK_TEMPLATE.md          # Copy this when creating new tasks
 │
-└── docs/                         # All project documentation — one folder per domain, each governed by its AGENTS.md
+└── docs/                         # All project documentation — one folder per domain, each governed by its AGENTS.md;
+                                  # bigger features get their own <feature_name>.md inside the owning folder
     ├── AGENTS.md                 # Docs structure rules & folder map (ships with the template)
     ├── PRD.md                    # Product Requirements Document — agents read, never modify
     ├── architecture/             # ARCHITECTURE.md + DECISIONS.md (ADR log) — @systems-architect

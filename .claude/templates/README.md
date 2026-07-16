@@ -83,7 +83,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 │   └── lib/              # Utilities, helpers, shared logic
 ├── tests/
 │   └── e2e/              # Playwright E2E tests
-├── docs/                 # One folder per domain — each has an AGENTS.md declaring its files and owner
+├── docs/                 # One folder per domain — each has an AGENTS.md declaring its files and owner;
+│                         # bigger features get their own <feature_name>.md in the owning folder
 │   ├── AGENTS.md         # Docs structure rules and folder map
 │   ├── PRD.md            # Product requirements (source of truth)
 │   ├── architecture/     # System design & decision records

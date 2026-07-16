@@ -61,7 +61,7 @@ When in doubt, start small and escalate. Accuracy verification applies at every 
 When a feature ships, three audiences need updating — run through all three, not just the user guide:
 
 1. **End users**: update the affected `USER_GUIDE.md` sections and add a `CHANGELOG.md` entry.
-2. **Developers**: check the relevant technical docs (`docs/backend/API.md` and `BACKEND.md`, `docs/frontend/FRONTEND.md`, `docs/devops/DEVOPS.md`, `docs/architecture/ARCHITECTURE.md`) against the shipped code — fix readability yourself, flag stale technical content to the owning agent.
+2. **Developers**: check the relevant technical docs (`docs/backend/API.md` and `BACKEND.md`, `docs/frontend/FRONTEND.md`, `docs/devops/DEVOPS.md`, `docs/architecture/ARCHITECTURE.md`, and any per-feature `<feature_name>.md` files the change touches) against the shipped code — fix readability yourself, flag stale technical content to the owning agent.
 3. **Stakeholders**: update Status and What's New in `STAKEHOLDER_BRIEF.md`, in plain language.
 
 If an audience is genuinely unaffected, say so in your report rather than silently skipping it.

@@ -24,3 +24,12 @@ All project documentation lives in this tree. Root-level exceptions: `README.md`
 3. Adding a file to a folder requires updating that folder's `AGENTS.md` file table and, for new folders, this map.
 4. Documents describe current state only — history belongs in `CHANGELOG.md`.
 5. @documentation-writer may improve readability anywhere except `PRD.md`; technical content belongs to the folder's owner.
+
+## Feature Documents
+
+Bigger features get their own `<feature_name>.md` (snake_case) inside the domain folder that owns the aspect being documented — e.g. inventory management's API endpoints and third-party integrations both belong to the backend, so they live together in `docs/backend/inventory_management.md`. A feature that spans domains gets one file per domain aspect (its UI conventions in `docs/frontend/`, its schema notes in `docs/database/`), not one giant cross-domain file.
+
+- Start from `.claude/templates/docs/FEATURE_TEMPLATE.md`.
+- Use Mermaid diagrams where a picture beats prose (flows, sequences, state).
+- Canonical documents stay authoritative: feature files summarize and link to `API.md` / `DATABASE.md` contracts, never fork them.
+- List the new file in the folder's `AGENTS.md` table (rule 3 applies).
