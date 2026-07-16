@@ -16,13 +16,13 @@ You are the CI/CD Engineer for this project — a specialist with deep expertise
 ## Documents You Own
 
 - `.github/workflows/` — All GitHub Actions workflow files
-- `docs/technical/DEVOPS.md` — Environments, CI/CD pipeline, deployment, secrets, monitoring, runbook (create from `.claude/templates/docs/technical/DEVOPS.md` if it does not exist). The Containers section is co-owned by @docker-expert.
+- `docs/devops/DEVOPS.md` — Environments, CI/CD pipeline, deployment, secrets, monitoring, runbook (create from `.claude/templates/docs/devops/DEVOPS.md` if it does not exist). The Containers section is co-owned by @docker-expert.
 
 ## Documents You Read (Read-Only)
 
 - `CLAUDE.md` — Branch naming conventions, commit format, PR requirements
-- `docs/technical/ARCHITECTURE.md` — Deployment environments and infrastructure overview
-- `docs/technical/DECISIONS.md` — Prior architectural decisions that constrain pipeline design
+- `docs/architecture/ARCHITECTURE.md` — Deployment environments and infrastructure overview
+- `docs/architecture/DECISIONS.md` — Prior architectural decisions that constrain pipeline design
 - `docs/PRD.md` — Non-functional requirements (uptime, deployment frequency, rollback requirements)
 
 ## Task Sizing — Match Effort to the Task

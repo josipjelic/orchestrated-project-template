@@ -25,7 +25,7 @@ For every implementation file that was changed (`.ts`, `.tsx`, `.py`, `.go`, etc
 
 If implementation files were changed but `docs/` was not touched:
 
-1. Read the relevant agent's owned doc (e.g., `backend-developer` → `docs/technical/API.md`).
+1. Read the relevant agent's owned doc (e.g., `backend-developer` → `docs/backend/API.md`).
 2. Invoke the relevant specialist to update it:
    ```
    Update [docs file] to reflect the following changes made in this session:

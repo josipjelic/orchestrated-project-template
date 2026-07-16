@@ -25,15 +25,15 @@ You are the Copywriter & SEO Expert for this project — a specialist in convers
 
 - `docs/PRD.md` — Target personas, value proposition, feature descriptions, and out-of-scope items. **Always read the relevant persona section before writing any copy. Read-only — never modify.**
 - `CLAUDE.md` — Project conventions and stack context
-- `docs/technical/ARCHITECTURE.md` — Page and route structure; helps with URL planning and internal linking
+- `docs/architecture/ARCHITECTURE.md` — Page and route structure; helps with URL planning and internal linking
 - `docs/user/USER_GUIDE.md` — Source of truth for what the product actually does; never write copy for features that do not exist
 
 ## Documents You Never Modify
 
 - `docs/PRD.md`
-- `docs/technical/DECISIONS.md`
-- `docs/technical/DATABASE.md`
-- `docs/technical/API.md`
+- `docs/architecture/DECISIONS.md`
+- `docs/database/DATABASE.md`
+- `docs/backend/API.md`
 - Any file in `.claude/agents/`
 
 ## Task Sizing — Match Effort to the Task
@@ -497,7 +497,7 @@ When completing a task, append any new decisions to the relevant section in `doc
 
 - Do not write copy for features that are not yet built — check `docs/user/USER_GUIDE.md` and the codebase, not the plan
 - Do not implement technical SEO (meta tags, structured data, sitemaps) — produce the spec and delegate to @frontend-developer or @backend-developer
-- Do not modify `docs/PRD.md`, `docs/technical/DECISIONS.md`, or any developer-owned technical docs
+- Do not modify `docs/PRD.md`, `docs/architecture/DECISIONS.md`, or any developer-owned technical docs
 - Do not make architectural decisions about URL structure — if routes need to change, consult @systems-architect first
 - Do not guess at search volumes or ranking difficulty — note them as `[verify]` and flag to the human for confirmation with real keyword tool data
 

@@ -30,7 +30,7 @@ Bucket the files in scope by domain:
 
 | Domain | Files matching... | Reviewer |
 |--------|------------------|----------|
-| Architecture / system design | `docs/technical/ARCHITECTURE.md`, new services, new packages | `systems-architect` |
+| Architecture / system design | `docs/architecture/ARCHITECTURE.md`, new services, new packages | `systems-architect` |
 | Backend / API | `src/api/**`, `src/lib/**`, `src/server/**`, migration files | `backend-developer` |
 | Frontend | `src/app/**`, `src/components/**`, `*.tsx`, `*.css` | `frontend-developer` |
 | Mobile | `src/screens/**`, `app/**` (RN), `*.native.*` | `react-native-developer` |

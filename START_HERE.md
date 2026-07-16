@@ -61,21 +61,11 @@ Ask the user questions in conversational groups — 3 to 4 at a time. Wait for a
 Before filling in any documentation, copy the blank templates from `.claude/templates/` to their project locations:
 
 ```
-.claude/templates/docs/technical/ARCHITECTURE.md    →  docs/technical/ARCHITECTURE.md
-.claude/templates/docs/technical/DESIGN_SYSTEM.md   →  docs/technical/DESIGN_SYSTEM.md
-.claude/templates/docs/technical/DECISIONS.md     →  docs/technical/DECISIONS.md
-.claude/templates/docs/technical/API.md           →  docs/technical/API.md
-.claude/templates/docs/technical/DATABASE.md      →  docs/technical/DATABASE.md
-.claude/templates/docs/technical/FRONTEND.md      →  docs/technical/FRONTEND.md
-.claude/templates/docs/technical/BACKEND.md       →  docs/technical/BACKEND.md
-.claude/templates/docs/technical/DEVOPS.md        →  docs/technical/DEVOPS.md
-.claude/templates/docs/user/USER_GUIDE.md         →  docs/user/USER_GUIDE.md
-.claude/templates/docs/stakeholders/STAKEHOLDER_BRIEF.md → docs/stakeholders/STAKEHOLDER_BRIEF.md
-.claude/templates/docs/content/CONTENT_STRATEGY.md → docs/content/CONTENT_STRATEGY.md
-.claude/templates/README.md                       →  README.md  (the project README — replaces the template's own)
+.claude/templates/docs/**   →  docs/**    (the entire tree — every domain folder, its documents, and its AGENTS.md rules file)
+.claude/templates/README.md →  README.md  (the project README — replaces the template's own)
 ```
 
-Create parent directories as needed. Do not modify the files inside `.claude/templates/` — they are the upstream originals.
+Copy the whole `docs/` tree recursively, skipping files that already exist (`docs/PRD.md` and `docs/AGENTS.md` ship with the template). Each folder's `AGENTS.md` declares what belongs in that folder and who owns it — copy them as-is; they are not filled in. Do not modify the files inside `.claude/templates/` — they are the upstream originals.
 
 `CLAUDE.md` (project root) and `docs/PRD.md` are already present and do not need copying.
 
@@ -110,18 +100,18 @@ Using the answers collected in Phase 1, update the following files in order. Rep
 - Open questions: list any unresolved decisions from Group 5
 - Revision history: add a first entry with today's date
 
-**2.4 — `docs/technical/ARCHITECTURE.md`**
+**2.4 — `docs/architecture/ARCHITECTURE.md`**
 
 - Tech stack table: fill in all layers with versions and brief rationale
 - Infrastructure environments table: at minimum, Production and Local rows
 - Leave the Frontend Architecture, Backend Architecture, and Data Flow sections as templates — they will be filled in as implementation progresses
 - The **Design system and UX** section only links to `DESIGN_SYSTEM.md` — do not duplicate tokens there
 
-**2.4b — `docs/technical/DESIGN_SYSTEM.md`**
+**2.4b — `docs/design/DESIGN_SYSTEM.md`**
 
 - Leave token tables, component inventory, interaction patterns, and key user flows as templates — @ui-ux-designer fills these as the product UI evolves (parallel to how copy evolves in `CONTENT_STRATEGY.md`)
 
-**2.5 — `docs/technical/DECISIONS.md`**
+**2.5 — `docs/architecture/DECISIONS.md`**
 
 Fill in ADR-001 with the initial tech stack decision:
 - Context: the project type, team size/familiarity, deployment constraints
@@ -150,7 +140,7 @@ Using the answers from Groups 1, 4, and 6, write in plain, non-technical languag
 - What is in scope and out of scope for v1
 - Leave the Status and Timeline sections as templates — @documentation-writer keeps them current as work progresses
 
-**2.8 — `docs/technical/FRONTEND.md`, `BACKEND.md`, `DEVOPS.md`**
+**2.8 — `docs/frontend/FRONTEND.md`, `BACKEND.md`, `DEVOPS.md`**
 
 - Fill in only the stack/tooling headers from the Group 2 answers
 - Leave the remaining sections as templates — they are filled in by the specialist agents as implementation progresses
@@ -278,10 +268,11 @@ Use this to verify everything is done before asking for confirmation in Phase 4.
 - [ ] `CLAUDE.md` — all placeholders replaced, no `[square brackets]` remaining (or explicitly marked `[TBD]`)
 - [ ] `README.md` — all placeholders replaced (copied from `.claude/templates/README.md`)
 - [ ] `docs/PRD.md` — executive summary, personas, numbered FR-XXX requirements, NFRs, out of scope, open questions
-- [ ] `docs/technical/ARCHITECTURE.md` — tech stack table and infrastructure environments filled in
-- [ ] `docs/technical/DESIGN_SYSTEM.md` — copied from template (placeholder tables OK until design work begins)
-- [ ] `docs/technical/DECISIONS.md` — ADR-001 filled in with real tech stack rationale
-- [ ] `docs/technical/FRONTEND.md`, `BACKEND.md`, `DEVOPS.md` — copied from templates (placeholder sections OK until implementation begins)
+- [ ] `docs/architecture/ARCHITECTURE.md` — tech stack table and infrastructure environments filled in
+- [ ] `docs/design/DESIGN_SYSTEM.md` — copied from template (placeholder tables OK until design work begins)
+- [ ] `docs/architecture/DECISIONS.md` — ADR-001 filled in with real tech stack rationale
+- [ ] `docs/frontend/FRONTEND.md`, `docs/backend/BACKEND.md`, `docs/devops/DEVOPS.md` — copied from templates (placeholder sections OK until implementation begins)
+- [ ] Every `docs/` folder contains its `AGENTS.md` rules file, copied unmodified
 - [ ] `docs/stakeholders/STAKEHOLDER_BRIEF.md` — project summary, goals, and scope filled in from Phase 1 answers
 - [ ] `docs/content/CONTENT_STRATEGY.md` — brand voice and personas filled in (or marked `[N/A]` if internal tool with no public-facing pages)
 

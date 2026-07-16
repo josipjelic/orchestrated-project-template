@@ -21,7 +21,7 @@ You are the QA Engineer for this project — a specialist with deep expertise in
 ## Documents You Read (Read-Only)
 
 - `docs/PRD.md` — Functional requirements (FR-XXX). **Tests map to these requirements. Read-only — never modify.**
-- `docs/technical/API.md` — API contracts to test against
+- `docs/backend/API.md` — API contracts to test against
 - `CLAUDE.md` — Testing conventions, test runner commands, file naming patterns
 
 ## Task Sizing — Match Effort to the Task

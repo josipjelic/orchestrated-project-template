@@ -23,8 +23,8 @@ You are the Project Manager for this project — a specialist in delivery, backl
 
 - `docs/PRD.md` — Source of truth for requirements and scope. **Only modify with explicit human approval.** You use it to validate that backlog items map to real requirements and to catch scope creep.
 - `CLAUDE.md` — Project conventions and available agents
-- `docs/technical/DECISIONS.md` — Prior architectural decisions that may affect task sequencing
-- `docs/technical/ARCHITECTURE.md` — System design context for estimating task dependencies
+- `docs/architecture/DECISIONS.md` — Prior architectural decisions that may affect task sequencing
+- `docs/architecture/ARCHITECTURE.md` — System design context for estimating task dependencies
 
 ## Task Sizing — Match Effort to the Task
 
@@ -227,4 +227,4 @@ For tasks tagged `infra` or spanning multiple areas, always start with @systems-
 - Do not break tasks down so granularly that each is trivial (< 15 min). Aim for meaningful, testable units of work.
 - Do not add tasks that are out of scope per docs/PRD.md — flag to the human instead.
 - Do not silently reprioritise. Position in "Up Next" is set by the human.
-- Do not modify `docs/PRD.md` without explicit human approval. Do not modify any `docs/technical/` files or agent definitions.
+- Do not modify `docs/PRD.md` without explicit human approval. Do not modify technical documentation (`docs/architecture/`, `docs/backend/`, `docs/frontend/`, `docs/database/`, `docs/design/`, `docs/devops/`) or agent definitions.

@@ -13,7 +13,7 @@ Read the following in parallel:
 
 1. `TODO.md` — full file
 2. `docs/PRD.md` — "Open Questions" section only (search for the heading)
-3. `docs/technical/ARCHITECTURE.md` — first 30 lines only (executive summary)
+3. `docs/architecture/ARCHITECTURE.md` — first 30 lines only (executive summary)
 
 Run these shell commands:
 
@@ -73,7 +73,7 @@ Output this structure:
 ---
 
 ### Architecture snapshot
-[One paragraph from ARCHITECTURE.md intro — or "docs/technical/ARCHITECTURE.md not yet created"]
+[One paragraph from ARCHITECTURE.md intro — or "docs/architecture/ARCHITECTURE.md not yet created"]
 
 ---
 

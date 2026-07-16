@@ -136,7 +136,7 @@ The canonical **design system** (tokens, typography, spacing, component inventor
 - [e.g., Passwords hashed with bcrypt (cost factor 12)]
 - [e.g., PII encrypted at rest using AES-256]
 
-**Key security decisions**: See `docs/technical/DECISIONS.md` for rationale behind auth choices.
+**Key security decisions**: See `docs/architecture/DECISIONS.md` for rationale behind auth choices.
 
 ---
 

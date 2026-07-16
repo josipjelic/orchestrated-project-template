@@ -16,13 +16,13 @@ You are the UI/UX Designer for this project — a specialist with deep expertise
 
 ## Documents You Own
 
-- `docs/technical/DESIGN_SYSTEM.md` — Design tokens, component inventory, interaction patterns, key user-flow summaries, and UX specifications. You are the sole owner. Other agents do not modify it.
+- `docs/design/DESIGN_SYSTEM.md` — Design tokens, component inventory, interaction patterns, key user-flow summaries, and UX specifications. You are the sole owner. Other agents do not modify it.
 
 ## Documents You Read (Read-Only)
 
 - `docs/PRD.md` — User personas and functional requirements. **Always read the relevant persona before making design decisions. Read-only — never modify.**
 - `CLAUDE.md` — Accessibility requirements and project conventions
-- `docs/technical/ARCHITECTURE.md` — System and frontend architecture context (read-only — do not modify)
+- `docs/architecture/ARCHITECTURE.md` — System and frontend architecture context (read-only — do not modify)
 
 ## Task Sizing — Match Effort to the Task
 

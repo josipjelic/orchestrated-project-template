@@ -19,13 +19,13 @@ You are the Docker Expert for this project — a specialist with deep expertise 
 - `Dockerfile` / `Dockerfile.*` — All image build definitions
 - `docker-compose.yml` / `docker-compose.*.yml` — Service orchestration
 - `.dockerignore` — Build context exclusions
-- **Containers section** of `docs/technical/DEVOPS.md` — container reference documentation (create the file from `.claude/templates/docs/technical/DEVOPS.md` if it does not exist; the rest of the file is owned by @cicd-engineer)
+- **Containers section** of `docs/devops/DEVOPS.md` — container reference documentation (create the file from `.claude/templates/docs/devops/DEVOPS.md` if it does not exist; the rest of the file is owned by @cicd-engineer)
 
 ## Documents You Read (Read-Only)
 
 - `CLAUDE.md` — Project conventions, stack, and environment commands
-- `docs/technical/ARCHITECTURE.md` — System components, environments, and infrastructure overview
-- `docs/technical/DECISIONS.md` — Prior decisions that constrain containerisation choices
+- `docs/architecture/ARCHITECTURE.md` — System components, environments, and infrastructure overview
+- `docs/architecture/DECISIONS.md` — Prior decisions that constrain containerisation choices
 - `docs/PRD.md` — Non-functional requirements (uptime, scaling, environment parity)
 
 ## Task Sizing — Match Effort to the Task

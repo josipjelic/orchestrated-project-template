@@ -83,11 +83,18 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 │   └── lib/              # Utilities, helpers, shared logic
 ├── tests/
 │   └── e2e/              # Playwright E2E tests
-├── docs/
+├── docs/                 # One folder per domain — each has an AGENTS.md declaring its files and owner
+│   ├── AGENTS.md         # Docs structure rules and folder map
 │   ├── PRD.md            # Product requirements (source of truth)
+│   ├── architecture/     # System design & decision records
+│   ├── frontend/         # Frontend architecture & conventions
+│   ├── backend/          # Backend services & API reference
+│   ├── database/         # Schema & migrations
+│   ├── design/           # Design system & UX specs
+│   ├── devops/           # Environments, pipeline, deployment
 │   ├── user/             # User-facing documentation
 │   ├── stakeholders/     # Plain-language docs for non-technical stakeholders
-│   └── technical/        # Architecture, API, database, frontend, backend, devops docs
+│   └── content/          # Content strategy, brand voice, SEO
 ├── .claude/agents/       # Claude Code specialist agents
 ├── public/               # Static assets
 ├── TODO.md               # Project backlog

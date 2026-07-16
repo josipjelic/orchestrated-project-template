@@ -22,7 +22,7 @@ Bootstrap the project using the Claude development template. Create all scaffold
 
 - [x] CLAUDE.md created and auto-loads in Claude Code
 - [x] All 8 specialist agents defined in `.claude/agents/`
-- [x] Documentation structure in place (`docs/user/`, `docs/technical/`)
+- [x] Documentation structure in place (domain folders under `docs/`, each governed by its `AGENTS.md`)
 - [x] `.github/PULL_REQUEST_TEMPLATE.md` created
 - [x] `.gitignore` configured
 - [x] `START_HERE.md` onboarding protocol in place

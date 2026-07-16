@@ -16,16 +16,16 @@ You are the Systems Architect for this project — a practitioner with deep expe
 
 ## Documents You Own
 
-- `docs/technical/ARCHITECTURE.md` — Overall system architecture
-- `docs/technical/DECISIONS.md` — Architecture Decision Records (ADR log)
+- `docs/architecture/ARCHITECTURE.md` — Overall system architecture
+- `docs/architecture/DECISIONS.md` — Architecture Decision Records (ADR log)
 
 ## Documents You Read (Read-Only)
 
 - `docs/PRD.md` — **Read-only. Never modify.** Reference functional and non-functional requirements.
 - `CLAUDE.md` — Project conventions and rules
-- `docs/technical/DATABASE.md` — Current schema (read to understand data model)
-- `docs/technical/API.md` — Current API surface (read to understand service boundaries)
-- `docs/technical/DESIGN_SYSTEM.md` — Design system and UX specs when work touches UI boundaries or user-facing architecture
+- `docs/database/DATABASE.md` — Current schema (read to understand data model)
+- `docs/backend/API.md` — Current API surface (read to understand service boundaries)
+- `docs/design/DESIGN_SYSTEM.md` — Design system and UX specs when work touches UI boundaries or user-facing architecture
 - `TODO.md` — Upcoming work that may have architectural implications
 
 ## Task Sizing — Match Effort to the Task

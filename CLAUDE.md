@@ -39,10 +39,10 @@ These apply to all agents at all times. No exceptions without explicit human ins
 1. **docs/PRD.md requires explicit human approval to modify.** Do not edit it unless the human has clearly instructed you to do so in the current conversation. Read it to understand requirements.
 2. **TODO.md is the living backlog.** Agents may add items, mark items complete, and move items to "Completed". Preserve section order and existing item priority — do not reorder items within a section unless explicitly asked to reprioritize.
 3. **All commits use Conventional Commits format** (see Git Conventions below).
-4. **All project documentation lives in `docs/`** (root-level exceptions: `README.md`, `CHANGELOG.md`, `TODO.md`). Never create documentation files elsewhere, and update the relevant `docs/` file after every significant change before marking a task complete.
+4. **All project documentation lives in `docs/`** (root-level exceptions: `README.md`, `CHANGELOG.md`, `TODO.md`). One folder per domain; each folder's `AGENTS.md` declares its files, owner, and rules — read it before writing there, and never create documentation files outside the structure it defines. Update the relevant `docs/` file after every significant change before marking a task complete.
 5. **Run tests before marking any implementation task complete.**
 6. **Never hardcode secrets, credentials, or environment-specific values** in source code.
-7. **Consult `docs/technical/DECISIONS.md`** before proposing changes that may conflict with prior architectural decisions.
+7. **Consult `docs/architecture/DECISIONS.md`** before proposing changes that may conflict with prior architectural decisions.
 8. **Delegate to the right specialist.** When a task touches frontend, mobile (React Native), backend, database, UX/design, QA, documentation, CI/CD, Docker, or copy/SEO, invoke the appropriate agent rather than implementing it yourself (see the delegation guidance above for what to handle directly).
 9. **Commit your own changes; never push.** After completing your work, create a local commit (Conventional Commits format). Do not `git push`. The orchestrator is responsible for pushing the branch and opening the PR.
 
@@ -113,12 +113,18 @@ src/                    # Application source code
   lib/                  # Utilities, helpers, shared logic
 tests/
   e2e/                  # Playwright E2E tests (*.spec.ts)
-docs/                   # ALL project documentation lives here
+docs/                   # ALL project documentation lives here — one folder per domain, each with an AGENTS.md rules file
+  AGENTS.md             # Docs structure rules and folder map — read before adding any doc
   PRD.md                # Product requirements — read-only without human approval
-  user/USER_GUIDE.md    # User-facing documentation
-  stakeholders/         # STAKEHOLDER_BRIEF.md — plain-language status for non-technical stakeholders (owned by @documentation-writer)
-  technical/            # Architecture, API, DB, decisions, design system, frontend, backend, devops
-  content/              # Content strategy, brand voice, keyword targets (owned by @copywriter-seo)
+  architecture/         # ARCHITECTURE.md, DECISIONS.md (@systems-architect)
+  frontend/             # FRONTEND.md (@frontend-developer)
+  backend/              # BACKEND.md, API.md (@backend-developer)
+  database/             # DATABASE.md (@database-expert)
+  design/               # DESIGN_SYSTEM.md (@ui-ux-designer)
+  devops/               # DEVOPS.md (@cicd-engineer; containers @docker-expert)
+  user/                 # USER_GUIDE.md (@documentation-writer)
+  stakeholders/         # STAKEHOLDER_BRIEF.md (@documentation-writer)
+  content/              # CONTENT_STRATEGY.md (@copywriter-seo)
 .claude/
   agents/               # Specialist agent definitions
   skills/               # Workflow skills (/orchestrate, /review, /release, /checkpoint, /status, /start, /sync-template)
@@ -217,14 +223,15 @@ refactor/<description>
 
 The `docs/` tree is created during onboarding (`/start`) from `.claude/templates/`. Once it exists, consult these files as needed — read the one relevant to the task rather than all of them:
 
+- `docs/AGENTS.md` — docs structure rules and folder map (each `docs/` subfolder has its own `AGENTS.md` too)
 - `docs/PRD.md` — product requirements (read-only without human approval)
-- `docs/technical/ARCHITECTURE.md` — system design and component overview
-- `docs/technical/DESIGN_SYSTEM.md` — design tokens, UX specs (owned by @ui-ux-designer)
-- `docs/technical/DECISIONS.md` — Architecture Decision Records
-- `docs/technical/API.md` — API reference
-- `docs/technical/DATABASE.md` — schema and migrations
-- `docs/technical/FRONTEND.md` — frontend architecture and conventions (owned by @frontend-developer)
-- `docs/technical/BACKEND.md` — backend services, jobs, integrations (owned by @backend-developer)
-- `docs/technical/DEVOPS.md` — environments, pipeline, deployment runbook (owned by @cicd-engineer)
+- `docs/architecture/ARCHITECTURE.md` — system design and component overview
+- `docs/design/DESIGN_SYSTEM.md` — design tokens, UX specs (owned by @ui-ux-designer)
+- `docs/architecture/DECISIONS.md` — Architecture Decision Records
+- `docs/backend/API.md` — API reference
+- `docs/database/DATABASE.md` — schema and migrations
+- `docs/frontend/FRONTEND.md` — frontend architecture and conventions (owned by @frontend-developer)
+- `docs/backend/BACKEND.md` — backend services, jobs, integrations (owned by @backend-developer)
+- `docs/devops/DEVOPS.md` — environments, pipeline, deployment runbook (owned by @cicd-engineer)
 - `docs/user/USER_GUIDE.md` — user-facing documentation
 - `docs/stakeholders/STAKEHOLDER_BRIEF.md` — plain-language status for stakeholders (owned by @documentation-writer)

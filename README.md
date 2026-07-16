@@ -46,7 +46,7 @@ curl -fsSL https://raw.githubusercontent.com/josipjelic/orchestrated-project-tem
 The installer is **non-destructive** — it only adds what's missing and never overwrites your files:
 
 - `.claude/` — agents, skills, hooks, rules, `settings.json`, doc templates (missing files only)
-- `.mcp.json`, `CLAUDE.md`, `docs/PRD.md`, `TODO.md`, `START_HERE.md` — only if absent
+- `.mcp.json`, `CLAUDE.md`, `docs/PRD.md`, `docs/AGENTS.md`, `TODO.md`, `START_HERE.md` — only if absent
 - `.tasks/TASK_TEMPLATE.md` and `.github/PULL_REQUEST_TEMPLATE.md` — only if absent
 - Marks hook scripts executable and appends Claude runtime artifacts to `.gitignore`
 
@@ -158,9 +158,15 @@ Shows a diff and asks for confirmation before changing anything. Local-only file
 │   └── templates/                # Blank doc templates — synced from upstream via /sync-template
 │       ├── CLAUDE.md             # Master Claude instructions template
 │       ├── README.md             # Project README template
-│       ├── docs/
+│       ├── docs/                 # Mirrors the project docs/ tree — every folder ships with its AGENTS.md rules file
+│       │   ├── AGENTS.md         # Top-level docs structure rules & folder map
 │       │   ├── PRD.md            # Product requirements template
-│       │   ├── technical/        # ARCHITECTURE.md, DESIGN_SYSTEM.md, DECISIONS.md, API.md, DATABASE.md, FRONTEND.md, BACKEND.md, DEVOPS.md
+│       │   ├── architecture/     # ARCHITECTURE.md, DECISIONS.md
+│       │   ├── frontend/         # FRONTEND.md
+│       │   ├── backend/          # BACKEND.md, API.md
+│       │   ├── database/         # DATABASE.md
+│       │   ├── design/           # DESIGN_SYSTEM.md
+│       │   ├── devops/           # DEVOPS.md
 │       │   ├── user/             # USER_GUIDE.md
 │       │   ├── stakeholders/     # STAKEHOLDER_BRIEF.md
 │       │   └── content/          # CONTENT_STRATEGY.md
@@ -173,22 +179,18 @@ Shows a diff and asks for confirmation before changing anything. Local-only file
 ├── .tasks/                       # Detailed task files — one per TODO item
 │   └── TASK_TEMPLATE.md          # Copy this when creating new tasks
 │
-└── docs/                         # All project documentation lives here
+└── docs/                         # All project documentation — one folder per domain, each governed by its AGENTS.md
+    ├── AGENTS.md                 # Docs structure rules & folder map (ships with the template)
     ├── PRD.md                    # Product Requirements Document — agents read, never modify
-    ├── user/USER_GUIDE.md        # How the system is used (user perspective)
-    ├── stakeholders/
-    │   └── STAKEHOLDER_BRIEF.md  # Plain-language status & scope for non-technical stakeholders
-    ├── technical/
-    │   ├── ARCHITECTURE.md       # System design & component overview
-    │   ├── DESIGN_SYSTEM.md      # Design tokens, UX specs, component inventory (@ui-ux-designer)
-    │   ├── API.md                # API reference (updated after every endpoint)
-    │   ├── DATABASE.md           # Schema, migrations, query patterns
-    │   ├── FRONTEND.md           # Frontend architecture, conventions, state & routing
-    │   ├── BACKEND.md            # Backend services, business logic, jobs, integrations
-    │   ├── DEVOPS.md             # Environments, pipeline, deployment & operations runbook
-    │   └── DECISIONS.md          # Architecture Decision Records (ADR log)
-    └── content/
-        └── CONTENT_STRATEGY.md   # Brand voice, keyword targets, copy library, technical SEO specs
+    ├── architecture/             # ARCHITECTURE.md + DECISIONS.md (ADR log) — @systems-architect
+    ├── frontend/                 # FRONTEND.md — architecture, conventions, state & routing — @frontend-developer
+    ├── backend/                  # BACKEND.md + API.md — services, business logic, endpoint reference — @backend-developer
+    ├── database/                 # DATABASE.md — schema, migrations, query patterns — @database-expert
+    ├── design/                   # DESIGN_SYSTEM.md — tokens, UX specs, component inventory — @ui-ux-designer
+    ├── devops/                   # DEVOPS.md — environments, pipeline, deployment runbook — @cicd-engineer
+    ├── user/                     # USER_GUIDE.md — how the system is used (user perspective)
+    ├── stakeholders/             # STAKEHOLDER_BRIEF.md — plain-language status & scope
+    └── content/                  # CONTENT_STRATEGY.md — brand voice, keywords, copy library — @copywriter-seo
 ```
 
 ---
@@ -206,7 +208,7 @@ Models are assigned by **alias** (`opus`, `sonnet`, `haiku`), so agents automati
 | `frontend-developer` | Sonnet | UI components, pages, client-side logic | `FRONTEND.md`, Frontend section of `ARCHITECTURE.md` | `context7` |
 | `react-native-developer` | Sonnet | Mobile screens, navigation, native modules, platform-specific code | Mobile section of `ARCHITECTURE.md` | `context7` |
 | `backend-developer` | Sonnet | API endpoints, business logic, integrations | `API.md`, `BACKEND.md` | `context7`, `gh` CLI |
-| `ui-ux-designer` | Sonnet | UX flows, design system, accessibility specs | `docs/technical/DESIGN_SYSTEM.md` | — |
+| `ui-ux-designer` | Sonnet | UX flows, design system, accessibility specs | `docs/design/DESIGN_SYSTEM.md` | — |
 | `database-expert` | Sonnet | Schema design, migrations, query optimization | `DATABASE.md` | `context7` |
 | `qa-engineer` | Sonnet | Playwright E2E tests, test strategy | `tests/e2e/` | `gh` CLI |
 | `documentation-writer` | Haiku | Docs for end users, developers & stakeholders | `USER_GUIDE.md`, `STAKEHOLDER_BRIEF.md`, `CHANGELOG.md` | — |

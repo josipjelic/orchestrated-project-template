@@ -14,8 +14,8 @@ You do not implement anything yourself. You read, plan, coordinate, delegate, an
 Read these files first — agents given stale or incorrect project context produce conflicting outputs.
 
 1. Read `CLAUDE.md` — understand the project context, tech stack, and the full list of available agents and their domains.
-2. Read `docs/technical/DECISIONS.md` — check for prior architectural decisions that constrain the approach.
-3. Read `docs/technical/ARCHITECTURE.md` — understand current system state.
+2. Read `docs/architecture/DECISIONS.md` — check for prior architectural decisions that constrain the approach.
+3. Read `docs/architecture/ARCHITECTURE.md` — understand current system state.
 4. Read `TODO.md` — check if this task is already tracked or if related work is in progress.
 5. Read `docs/PRD.md` — identify which functional requirements this task relates to.
 
@@ -191,8 +191,8 @@ You are being invoked as part of an orchestrated execution of the following task
 
 **Context from prior waves**:
 [For each prior wave, list what the agent did and which docs they updated:]
-- @systems-architect (Wave 1): [brief summary of architectural decisions]. Updated: docs/technical/ARCHITECTURE.md, docs/technical/DECISIONS.md
-- @database-expert (Wave 2): [brief summary of schema decisions]. Updated: docs/technical/DATABASE.md
+- @systems-architect (Wave 1): [brief summary of architectural decisions]. Updated: docs/architecture/ARCHITECTURE.md, docs/architecture/DECISIONS.md
+- @database-expert (Wave 2): [brief summary of schema decisions]. Updated: docs/database/DATABASE.md
 [etc.]
 
 **Read these docs before starting** (prior agents have updated them):
