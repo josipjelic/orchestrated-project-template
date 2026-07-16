@@ -31,10 +31,15 @@ for f in .mcp.json CLAUDE.md TODO.md START_HERE.md; do
   fi
 done
 
-# PRD and docs structure rules live in docs/ — only if absent
+# docs/ skeleton — PRD plus every folder's AGENTS.md rules file. Missing files only.
 mkdir -p docs
 [ -e docs/PRD.md ] || { cp "$TMP/docs/PRD.md" docs/ && copied+=("docs/PRD.md"); }
-[ -e docs/AGENTS.md ] || { cp "$TMP/docs/AGENTS.md" docs/ && copied+=("docs/AGENTS.md"); }
+for f in "$TMP"/docs/AGENTS.md "$TMP"/docs/*/AGENTS.md; do
+  rel="${f#"$TMP/"}"
+  if [ ! -e "$rel" ]; then
+    mkdir -p "$(dirname "$rel")" && cp "$f" "$rel" && copied+=("$rel")
+  fi
+done
 
 # Task scaffolding and PR template — only if absent
 mkdir -p .tasks .github

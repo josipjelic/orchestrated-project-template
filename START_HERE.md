@@ -65,7 +65,7 @@ Before filling in any documentation, copy the blank templates from `.claude/temp
 .claude/templates/README.md →  README.md  (the project README — replaces the template's own)
 ```
 
-Copy the whole `docs/` tree recursively, skipping files that already exist (`docs/PRD.md` and `docs/AGENTS.md` ship with the template). Each folder's `AGENTS.md` declares what belongs in that folder and who owns it — copy them as-is; they are not filled in. Do not modify the files inside `.claude/templates/` — they are the upstream originals.
+Copy the whole `docs/` tree recursively, skipping files that already exist (`docs/PRD.md` and every folder's `AGENTS.md` ship with the template). Each folder's `AGENTS.md` declares what belongs in that folder and who owns it — copy them as-is; they are not filled in. Do not modify the files inside `.claude/templates/` — they are the upstream originals.
 
 `CLAUDE.md` (project root) and `docs/PRD.md` are already present and do not need copying.
 

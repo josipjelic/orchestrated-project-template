@@ -46,7 +46,8 @@ curl -fsSL https://raw.githubusercontent.com/josipjelic/orchestrated-project-tem
 The installer is **non-destructive** — it only adds what's missing and never overwrites your files:
 
 - `.claude/` — agents, skills, hooks, rules, `settings.json`, doc templates (missing files only)
-- `.mcp.json`, `CLAUDE.md`, `docs/PRD.md`, `docs/AGENTS.md`, `TODO.md`, `START_HERE.md` — only if absent
+- `.mcp.json`, `CLAUDE.md`, `TODO.md`, `START_HERE.md` — only if absent
+- `docs/` skeleton — `PRD.md` plus every domain folder with its `AGENTS.md` rules file — missing files only
 - `.tasks/TASK_TEMPLATE.md` and `.github/PULL_REQUEST_TEMPLATE.md` — only if absent
 - Marks hook scripts executable and appends Claude runtime artifacts to `.gitignore`
 
