@@ -67,6 +67,8 @@ For each finding: cite the specific file and line. Be concise.
 
 ### Domain-specific review focus
 
+**All reviewers, every domain**: naming quality per `.claude/rules/naming.md` — do names reveal intent without a comment? Correct casing for the language, nouns for classes and verbs for functions, booleans that read as assertions, units on numeric names, no Hungarian notation, no invented abbreviations, no `Manager`/`Helper`/`Util` grab-bag classes. Also check that the change uses one consistent term per concept rather than introducing a synonym for something the codebase already names.
+
 **`systems-architect`**: Check for architectural drift from `DECISIONS.md`. Does this change introduce patterns that contradict existing ADRs? Are there missing ADRs for new significant choices? Are cross-cutting concerns (auth, error handling, logging) handled consistently?
 
 **`backend-developer`**: API contract correctness, input validation, error handling, auth/authz enforcement, no hardcoded secrets, proper use of the project logger (no `console.log`), no N+1 query patterns, dependency injection consistency.

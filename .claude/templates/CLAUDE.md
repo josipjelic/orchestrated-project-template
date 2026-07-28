@@ -85,6 +85,7 @@ Hooks in `.claude/settings.json` fire automatically and enforce conventions that
 |------|---------|--------------|
 | `guard-destructive.sh` | Before any Bash call | Blocks `rm -rf`, `git push --force`, `DROP TABLE`, `npm publish`, and direct pushes to `main` |
 | `format-on-write.sh` | After any Write or Edit | Runs prettier/eslint (JS/TS), ruff/black (Python), gofmt (Go), rustfmt (Rust), or pint/php-cs-fixer (PHP) on the changed file — no-ops if tooling not installed |
+| `check-naming.sh` | After any Write or Edit | Flags high-confidence naming violations from `.claude/rules/naming.md` (non-blocking warning) |
 | `validate-completion.sh` | When Claude finishes a turn | Warns if implementation files changed but `docs/` was not updated, or if `TODO.md` was not updated |
 | `log-agent.sh` | When a subagent starts | Appends a timestamped line to `.claude/agent-log.txt` for an audit trail |
 
@@ -101,6 +102,7 @@ Rules in `.claude/rules/` inject context automatically based on the file being e
 | `typescript.md` | `*.ts`, `*.tsx` | No `any`, no `!` assertions, no `console.log`, explicit return types |
 | `migrations.md` | `*.sql`, `migrations/**` | Reversible migrations, naming convention, no destructive ops without guards |
 | `tests.md` | `*.spec.ts`, `*.test.ts`, `tests/**` | Page Object Model, `data-testid` selectors, no `test.only`, 80% coverage |
+| `naming.md` | all source files (`*.ts`, `*.py`, `*.go`, `*.php`, …) | Intention-revealing names, casing per language, no Hungarian notation, no grab-bag class suffixes |
 
 ---
 
@@ -128,8 +130,8 @@ docs/                   # ALL project documentation lives here — one folder pe
 .claude/
   agents/               # Specialist agent definitions
   skills/               # Workflow skills (/orchestrate, /review, /release, /checkpoint, /status, /start, /sync-template)
-  hooks/                # Lifecycle hook scripts (guard-destructive, format-on-write, validate-completion, log-agent)
-  rules/                # File-scoped rules (typescript, migrations, tests)
+  hooks/                # Lifecycle hook scripts (guard-destructive, format-on-write, check-naming, validate-completion, log-agent)
+  rules/                # File-scoped rules (typescript, migrations, tests, naming)
   settings.json         # Hook configuration
   templates/            # Blank doc templates (synced from upstream — do not edit)
 .mcp.json               # Project MCP server configuration (shared with team)
@@ -185,6 +187,7 @@ refactor/<description>
 - **Import style**: [absolute imports from `src/`]
 - **No `console.log`** in production code — use the project logger utility
 - **No commented-out code** committed — delete it or track it in TODO.md
+- **Naming** — variables and classes follow `.claude/rules/naming.md`: intention-revealing names, `UpperCamelCase` types, `lowerCamelCase` values (language table in the rule), no Hungarian notation, no `Manager`/`Helper`/`Util` class names
 
 ---
 

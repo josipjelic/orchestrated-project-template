@@ -150,12 +150,14 @@ Shows a diff and asks for confirmation before changing anything. Local-only file
 │   ├── hooks/                    # Lifecycle hook scripts (chmod +x, called by settings.json)
 │   │   ├── guard-destructive.sh  # PreToolUse: blocks rm -rf, force push, DROP TABLE, etc.
 │   │   ├── format-on-write.sh    # PostToolUse: auto-formats saved files (prettier, ruff, gofmt…)
+│   │   ├── check-naming.sh       # PostToolUse: flags naming-rule violations on saved source files
 │   │   ├── validate-completion.sh # Stop: warns if docs/TODO weren't updated with code changes
 │   │   └── log-agent.sh          # SubagentStart: audit trail → .claude/agent-log.txt
 │   ├── rules/                    # File-scoped rules — injected only when matching files are open
 │   │   ├── typescript.md         # *.ts, *.tsx — no any, strict null, explicit returns
 │   │   ├── migrations.md         # *.sql, migrations/** — reversible, naming convention
-│   │   └── tests.md              # *.spec.ts, *.test.ts — POM, data-testid, no test.only
+│   │   ├── tests.md              # *.spec.ts, *.test.ts — POM, data-testid, no test.only
+│   │   └── naming.md             # all source files — intention-revealing names, casing, no Hungarian
 │   └── templates/                # Blank doc templates — synced from upstream via /sync-template
 │       ├── CLAUDE.md             # Master Claude instructions template
 │       ├── README.md             # Project README template
@@ -241,7 +243,7 @@ fix/<ticket-id>-short-description
 
 **Documentation stays current** — Agents are required to update the relevant `docs/` file before marking any implementation task complete. The `validate-completion.sh` hook warns at the end of every turn if this hasn't happened.
 
-**Conventions are enforced, not advisory** — The `guard-destructive.sh` hook blocks dangerous commands at the tool call level (100% enforcement), and `format-on-write.sh` runs the project formatter automatically on every save. File-scoped rules in `.claude/rules/` inject TypeScript, migration, and test standards only when the matching file type is active — keeping context tight and standards precise.
+**Conventions are enforced, not advisory** — The `guard-destructive.sh` hook blocks dangerous commands at the tool call level (100% enforcement), and `format-on-write.sh` runs the project formatter automatically on every save. File-scoped rules in `.claude/rules/` inject TypeScript, migration, test, and naming standards only when the matching file type is active — keeping context tight and standards precise. `check-naming.sh` backs the naming rule with an automated pass over every saved source file.
 
 ---
 
